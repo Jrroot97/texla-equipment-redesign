@@ -53,7 +53,10 @@ button { cursor: pointer; font-family: inherit; border: none; }
 
 /* EQUIPMENT CHOICES */
 .equipment-choices { padding: 80px 0; background: var(--section-dark); }
-.choices-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.choices-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+a.choice-link > .choice-card { height: 100%; display: flex; flex-direction: column; }
+.choice-card-body { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.choice-card-body .btn-gold { margin-top: auto; }
 .choice-card { position: relative; background: var(--card-bg); border-radius: 12px; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
 .choice-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
 a.choice-link { text-decoration: none; color: inherit; display: block; }
@@ -111,7 +114,26 @@ a.choice-link { text-decoration: none; color: inherit; display: block; }
   .cta h2 { font-size: 24px; }
   .footer-nav { flex-wrap: wrap; gap: 16px; }
 }
+
+/* ===== NAV LAYERING + HOVER BRIDGE ===== */
+.header { z-index: 2000; }
+.dropdown { z-index: 2001; transition: opacity 0.2s, transform 0.2s; }
+.dropdown::before { content: ''; position: absolute; top: -10px; left: 0; width: 100%; height: 10px; }
+.sub-dropdown { z-index: 2002; transition: opacity 0.2s, transform 0.2s; }
+.sub-dropdown::before { content: ''; position: absolute; top: 0; left: -14px; width: 14px; height: 100%; }
+.nav-item:hover .dropdown, .sub-group:hover .sub-dropdown { pointer-events: auto; }
+/* ===== 3RD-LEVEL FLYOUT (New Forklifts > brand) ===== */
+.sub-dropdown .fly-group { position: relative; }
+.sub-dropdown .fly-group > a::after { content: '\203A'; float: right; opacity: 0.5; }
+.sub-dropdown .fly-out {
+  position: absolute; left: 100%; top: -9px; background: var(--dark); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px; min-width: 200px; padding: 8px 0; opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateX(8px); transition: opacity 0.2s, transform 0.2s; box-shadow: 0 12px 40px rgba(0,0,0,0.4); z-index: 2003;
+}
+.sub-dropdown .fly-out::before { content: ''; position: absolute; top: 0; left: -14px; width: 14px; height: 100%; }
+.sub-dropdown .fly-group:hover .fly-out { opacity: 1; visibility: visible; transform: translateX(0); pointer-events: auto; }
 </style>
+<script src="js/analytics.js" defer></script>
 </head>
 <body>
 
@@ -125,18 +147,28 @@ a.choice-link { text-decoration: none; color: inherit; display: block; }
         <a href="equipment.html">Equipment <i class="fa-solid fa-chevron-down"></i></a>
         <div class="dropdown">
           <div class="sub-group">
-            <a href="inventory.html">Forklifts</a>
+            <a href="new-forklifts.html">Forklifts</a>
             <div class="sub-dropdown">
-              <a href="inventory.html">New Forklifts</a>
+              <div class="fly-group">
+                <a href="new-forklifts.html">New Forklifts</a>
+                <div class="fly-out">
+                  <a href="new-forklifts.html">All New Forklifts</a>
+                  <a href="inventory.html">LiuGong</a>
+                  <a href="noblelift-forklifts.html">Noblelift</a>
+                </div>
+              </div>
               <a href="used.html">Used Forklifts</a>
             </div>
           </div>
           <div class="sub-group">
             <a href="golf-carts.html">Golf Carts</a>
             <div class="sub-dropdown">
-              <a href="golf-carts.html">Icon Golf Carts (Lufkin)</a>
+              <a href="golf-carts.html">All Golf Carts</a>
+              <a href="icon-golf-carts.html">Icon Golf Carts (Lufkin)</a>
+              <a href="ezgo-golf-carts.html">E-Z-GO Golf Carts (Lufkin)</a>
             </div>
           </div>
+          <a href="scissor-lifts.html">Scissor Lifts</a>
         </div>
       </div>
       <div class="nav-item"><a href="rentals.html">Rentals</a></div>
@@ -156,8 +188,9 @@ a.choice-link { text-decoration: none; color: inherit; display: block; }
 </header>
 
 <div class="mobile-menu" id="mobileMenu">
-  <a href="inventory.html">Forklifts</a>
+  <a href="new-forklifts.html">Forklifts</a>
   <a href="golf-carts.html">Golf Carts</a>
+  <a href="scissor-lifts.html">Scissor Lifts</a>
   <a href="rentals.html">Rentals</a>
   <a href="service.html">Service</a>
   <a href="parts.html">Parts</a>
@@ -178,14 +211,14 @@ a.choice-link { text-decoration: none; color: inherit; display: block; }
 <section class="equipment-choices">
   <div class="container">
     <div class="choices-grid">
-      <a href="inventory.html" class="choice-link">
+      <a href="new-forklifts.html" class="choice-link">
         <div class="choice-card">
           <div class="choice-card-img">
             <img src="img/forklift_rental.jpg" alt="Forklifts">
           </div>
           <div class="choice-card-body">
             <h2>FORKLIFTS</h2>
-            <p>New and used LiuGong forklifts &mdash; diesel, LP, and electric models from 3,000 to 36,000 lbs. Factory-trained service and local parts inventory.</p>
+            <p>New LiuGong and Noblelift forklifts plus quality used trucks &mdash; diesel, LP and electric, 3,000 to 36,000 lbs.</p>
             <span class="btn-gold">BROWSE FORKLIFTS <i class="fa-solid fa-arrow-right"></i></span>
           </div>
         </div>
@@ -197,8 +230,20 @@ a.choice-link { text-decoration: none; color: inherit; display: block; }
           </div>
           <div class="choice-card-body">
             <h2>GOLF CARTS</h2>
-            <p>Icon EV electric golf carts &mdash; street-legal, Eco Lithium battery, premium features standard. 2, 4, and 6-passenger models available.<br><span style="font-size: 12px; color: var(--text-muted);">* Only available at Lufkin location</span></p>
+            <p>Icon and E-Z-GO electric and gas golf carts in 2, 4 and 6-passenger models.<br><span style="font-size: 12px; color: var(--text-muted);">* Lufkin location only</span></p>
             <span class="btn-gold">BROWSE GOLF CARTS <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </a>
+      <a href="scissor-lifts.html" class="choice-link">
+        <div class="choice-card">
+          <div class="choice-card-img" style="background: #fff;">
+            <img src="img/products/noblelift/sc-scissor-lift.jpg" alt="Scissor Lifts" style="object-fit: contain; padding: 16px;">
+          </div>
+          <div class="choice-card-body">
+            <h2>SCISSOR LIFTS</h2>
+            <p>New Noblelift lithium scissor lifts with 19 ft and 26 ft platform heights.</p>
+            <span class="btn-gold">BROWSE SCISSOR LIFTS <i class="fa-solid fa-arrow-right"></i></span>
           </div>
         </div>
       </a>

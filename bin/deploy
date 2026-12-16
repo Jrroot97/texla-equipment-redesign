@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""
+Upload the Texla site to the web host over FTP.
+
+  bin/deploy            show what would change (uploads nothing)
+  bin/deploy --go       upload the changed files
+  bin/deploy --go --all ignore the local manifest and upload everything
+  bin/deploy --seed     mark every file as already uploaded, send nothing
+                        (use once if the server is already up to date)
+
+Credentials live in ~/.config/texla-deploy.env, never in this repo:
+
+  HOST=ftp.texlaequipment.com
+  USER=someuser
+  PASS=secret
+  REMOTE_DIR=/public_html
+  TLS=1          # 1 = FTPS (explicit TLS), 0 = plain FTP
+  PORT=21
+
+A manifest of what was last uploaded is kept in
+~/.local/state/texla-deploy/manifest.json, so repeat runs only send
+files whose contents actually changed.
+"""
+
+import os
+import sys
+import json
+import hashlib
+from pathlib import Path
+from ftplib import FTP, FTP_TLS, error_perm
+
+SITE = Path(__file__).resolve().parent.parent
+CONFIG = Path.home() / ".config" / "texla-deploy.env"
+STATE = Path.home() / ".local" / "state" / "texla-deploy" / "manifest.json"
+
+# Never upload these - local tooling, version control, editor leftovers.
+SKIP_DIRS = {".git", ".netlify", "bin", "node_modules", ".vscode", "__pycache__"}
+SKIP_FILES = {".gitignore", ".DS_Store", "texla-leads.log"}
+SKIP_SUFFIXES = {".md", ".py", ".pyc", ".swp", ".bak", ".orig"}
+
+
+def load_config():
+    if not CONFIG.exists():
+        sys.exit(
+            f"No credentials file at {CONFIG}\n\n"
+            "Create it with these lines (then: chmod 600 it):\n\n"
+            "  HOST=ftp.yourdomain.com\n"
+            "  USER=your-ftp-user\n"
+            "  PASS=your-ftp-password\n"
+            "  REMOTE_DIR=/public_html\n"
+            "  TLS=1\n"
+            "  PORT=21\n"
+        )
+    cfg = {}
+    for line in CONFIG.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        cfg[k.strip().upper()] = v.strip().strip('"').strip("'")
+    for required in ("HOST", "USER", "PASS"):
+        if not cfg.get(required):
+            sys.exit(f"{CONFIG} is missing {required}")
+    cfg.setdefault("REMOTE_DIR", "/public_html")
+    cfg.setdefault("TLS", "1")
+    cfg.setdefault("PORT", "21")
+    return cfg
+
+
+def local_files():
+    """Every file that belongs on the server, as {relative path: sha256}."""
+    found = {}
+    for root, dirs, files in os.walk(SITE):
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS and not d.startswith(".git")]
+        for name in files:
+            if name in SKIP_FILES or Path(name).suffix in SKIP_SUFFIXES:
+                continue
+            path = Path(root) / name
+            rel = path.relative_to(SITE).as_posix()
+            found[rel] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return found
+
+
+def load_manifest():
+    if STATE.exists():
+        try:
+            return json.loads(STATE.read_text())
+        except json.JSONDecodeError:
+            return {}
+    return {}
+
+
+def save_manifest(manifest):
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(json.dumps(manifest, indent=1, sort_keys=True))
+
+
+def connect(cfg):
+    port = int(cfg["PORT"])
+    if cfg["TLS"] == "1":
+        ftp = FTP_TLS()
+        ftp.connect(cfg["HOST"], port, timeout=30)
+        ftp.login(cfg["USER"], cfg["PASS"])
+        ftp.prot_p()  # encrypt the data channel too, not just the login
+    else:
+        ftp = FTP()
+        ftp.connect(cfg["HOST"], port, timeout=30)
+        ftp.login(cfg["USER"], cfg["PASS"])
+    ftp.set_pasv(True)
+    return ftp
+
+
+def ensure_remote_dir(ftp, remote_dir, made):
+    """Create a remote directory (and its parents) once per run."""
+    if remote_dir in made or remote_dir in ("", "."):
+        return
+    parent = os.path.dirname(remote_dir)
+    if parent and parent != remote_dir:
+        ensure_remote_dir(ftp, parent, made)
+    try:
+        ftp.mkd(remote_dir)
+    except error_perm as e:
+        if not str(e).startswith(("550", "521")):  # already exists is fine
+            raise
+    made.add(remote_dir)
+
+
+def main():
+    args = set(sys.argv[1:])
+    go = "--go" in args
+    send_all = "--all" in args
+
+    if "--seed" in args:
+        save_manifest(local_files())
+        print(f"Manifest seeded from the current files. Nothing uploaded.\n"
+              f"Future runs will only send what you change from here on.")
+        return
+
+    files = local_files()
+    manifest = {} if send_all else load_manifest()
+    changed = sorted(p for p, h in files.items() if manifest.get(p) != h)
+    gone = sorted(p for p in manifest if p not in files)
+
+    if not changed:
+        print(f"Nothing to upload - all {len(files)} files match the last deploy.")
+        if gone:
+            print("\nDeleted locally (still on the server, remove by hand if you want):")
+            for p in gone:
+                print(f"  {p}")
+        return
+
+    print(f"{len(changed)} file(s) to upload:\n")
+    for p in changed:
+        print(f"  {'new ' if p not in manifest else 'chg '} {p}")
+    if gone:
+        print("\nDeleted locally (this script never deletes on the server):")
+        for p in gone:
+            print(f"  {p}")
+
+    if not go:
+        print("\nDry run. Nothing was uploaded. Run again with --go to send these.")
+        return
+
+    cfg = load_config()
+    print(f"\nConnecting to {cfg['HOST']} as {cfg['USER']} ...")
+    ftp = connect(cfg)
+    root = cfg["REMOTE_DIR"].rstrip("/")
+    made = set()
+    sent = 0
+    try:
+        for rel in changed:
+            remote = f"{root}/{rel}"
+            ensure_remote_dir(ftp, os.path.dirname(remote), made)
+            with (SITE / rel).open("rb") as fh:
+                ftp.storbinary(f"STOR {remote}", fh)
+            manifest[rel] = files[rel]
+            sent += 1
+            print(f"  sent {rel}")
+    finally:
+        try:
+            ftp.quit()
+        except Exception:
+            ftp.close()
+        save_manifest(manifest)
+
+    print(f"\nDone. {sent} file(s) uploaded to {cfg['HOST']}{root}")
+
+
+if __name__ == "__main__":
+    main()

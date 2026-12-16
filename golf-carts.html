@@ -5,8 +5,8 @@
 <link rel="icon" href="favicon.ico" type="image/x-icon">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Icon Golf Carts | Texla Equipment Solutions</title>
-<meta name="description" content="Icon EV electric golf carts - street legal, premium features, Eco Lithium battery. Authorized dealer in Southeast Texas.">
+<title>Golf Carts | Icon EV &amp; E-Z-GO | Texla Equipment Solutions</title>
+<meta name="description" content="Icon EV and E-Z-GO electric golf carts at Texla Equipment Solutions. Sales, parts, and service in Beaumont and Lufkin, Texas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -101,7 +101,7 @@ button { cursor: pointer; font-family: inherit; border: none; }
 
 /* ===== HERO ===== */
 .hero { position: relative; min-height: 70vh; display: flex; align-items: flex-end; margin-top: 72px; background: linear-gradient(135deg, #0a0a18 0%, #151528 50%, #0d0d1a 100%); overflow: hidden; }
-.hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 50%, rgba(200,149,46,0.06) 0%, transparent 60%), url('img/icon-hero.jpg') center/120% no-repeat; opacity: 0.5; }
+.hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 50%, rgba(200,149,46,0.06) 0%, transparent 60%), url('img/golf-carts/golf-carts-hero.jpg') center/cover no-repeat; opacity: 0.5; }
 .hero-inner { position: relative; z-index: 2; max-width: var(--max-width); margin: 0 auto; padding: 24px 24px 40px; width: 100%; text-align: center; }
 .hero h1 { font-size: 56px; font-weight: 900; line-height: 1.1; letter-spacing: 1px; margin-bottom: 16px; }
 .hero .subtitle { font-size: 20px; color: #fff; line-height: 1.6; }
@@ -195,6 +195,7 @@ a.lineup-card-link { text-decoration: none; color: inherit; display: block; }
   .nav, .header-phones { display: none; }
   .mobile-toggle { display: block; }
   .hero h1 { font-size: 36px; }
+  .hero::before { background-position: center, 34% center; } /* keep the Icon/E-Z-GO split in view */
   .brand-intro-inner { grid-template-columns: 1fr; }
   .features-grid { grid-template-columns: 1fr 1fr; }
   .lineup-grid { grid-template-columns: 1fr 1fr; }
@@ -208,7 +209,26 @@ a.lineup-card-link { text-decoration: none; color: inherit; display: block; }
   .cta h2 { font-size: 24px; }
   .footer-nav { flex-wrap: wrap; gap: 16px; }
 }
+
+/* ===== NAV LAYERING + HOVER BRIDGE ===== */
+.header { z-index: 2000; }
+.dropdown { z-index: 2001; transition: opacity 0.2s, transform 0.2s; }
+.dropdown::before { content: ''; position: absolute; top: -10px; left: 0; width: 100%; height: 10px; }
+.sub-dropdown { z-index: 2002; transition: opacity 0.2s, transform 0.2s; }
+.sub-dropdown::before { content: ''; position: absolute; top: 0; left: -14px; width: 14px; height: 100%; }
+.nav-item:hover .dropdown, .sub-group:hover .sub-dropdown { pointer-events: auto; }
+/* ===== 3RD-LEVEL FLYOUT (New Forklifts > brand) ===== */
+.sub-dropdown .fly-group { position: relative; }
+.sub-dropdown .fly-group > a::after { content: '\203A'; float: right; opacity: 0.5; }
+.sub-dropdown .fly-out {
+  position: absolute; left: 100%; top: -9px; background: var(--dark); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px; min-width: 200px; padding: 8px 0; opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateX(8px); transition: opacity 0.2s, transform 0.2s; box-shadow: 0 12px 40px rgba(0,0,0,0.4); z-index: 2003;
+}
+.sub-dropdown .fly-out::before { content: ''; position: absolute; top: 0; left: -14px; width: 14px; height: 100%; }
+.sub-dropdown .fly-group:hover .fly-out { opacity: 1; visibility: visible; transform: translateX(0); pointer-events: auto; }
 </style>
+<script src="js/analytics.js" defer></script>
 </head>
 <body>
 
@@ -223,18 +243,28 @@ a.lineup-card-link { text-decoration: none; color: inherit; display: block; }
         <a href="equipment.html">Equipment <i class="fa-solid fa-chevron-down"></i></a>
         <div class="dropdown">
           <div class="sub-group">
-            <a href="inventory.html">Forklifts</a>
+            <a href="new-forklifts.html">Forklifts</a>
             <div class="sub-dropdown">
-              <a href="inventory.html">New Forklifts</a>
+              <div class="fly-group">
+                <a href="new-forklifts.html">New Forklifts</a>
+                <div class="fly-out">
+                  <a href="new-forklifts.html">All New Forklifts</a>
+                  <a href="inventory.html">LiuGong</a>
+                  <a href="noblelift-forklifts.html">Noblelift</a>
+                </div>
+              </div>
               <a href="used.html">Used Forklifts</a>
             </div>
           </div>
           <div class="sub-group">
             <a href="golf-carts.html">Golf Carts</a>
             <div class="sub-dropdown">
-              <a href="golf-carts.html">Icon Golf Carts (Lufkin)</a>
+              <a href="golf-carts.html">All Golf Carts</a>
+              <a href="icon-golf-carts.html">Icon Golf Carts (Lufkin)</a>
+              <a href="ezgo-golf-carts.html">E-Z-GO Golf Carts (Lufkin)</a>
             </div>
           </div>
+          <a href="scissor-lifts.html">Scissor Lifts</a>
         </div>
       </div>
       <div class="nav-item"><a href="rentals.html">Rentals</a></div>
@@ -255,8 +285,9 @@ a.lineup-card-link { text-decoration: none; color: inherit; display: block; }
 
 <!-- Mobile Menu -->
 <div class="mobile-menu" id="mobileMenu">
-  <a href="inventory.html">Forklifts</a>
+  <a href="new-forklifts.html">Forklifts</a>
   <a href="golf-carts.html">Golf Carts</a>
+  <a href="scissor-lifts.html">Scissor Lifts</a>
   <a href="rentals.html">Rentals</a>
   <a href="service.html">Service</a>
   <a href="parts.html">Parts</a>
@@ -267,11 +298,12 @@ a.lineup-card-link { text-decoration: none; color: inherit; display: block; }
   </div>
 </div>
 
+
 <!-- HERO -->
 <section class="hero">
   <div class="hero-inner">
-    <h1>ICON GOLF CARTS</h1>
-    <p class="subtitle">Electric Golf Carts &mdash; Now Available at Texla Equipment - Lufkin</p>
+    <h1>GOLF CARTS</h1>
+    <p class="subtitle">Icon EV and E-Z-GO &mdash; Sales, Parts, and Service in Southeast Texas</p>
   </div>
 </section>
 
@@ -280,106 +312,54 @@ a.lineup-card-link { text-decoration: none; color: inherit; display: block; }
   <div class="container">
     <div class="brand-intro-inner">
       <div class="brand-intro-text">
-        <h2>BE AN ICON. DRIVE AN ICON.</h2>
-        <p>Icon EV builds premium electric golf carts designed for the streets, the course, and everywhere in between. With standard features that other brands charge extra for, every Icon comes loaded and ready to go.</p>
-        <p>As an authorized Icon EV dealer, Texla Equipment Solutions brings the same commitment to service and support that Southeast Texas trusts us for &mdash; now with a whole new product line.</p>
+        <h2>TWO BRANDS. ONE DEALER.</h2>
+        <p>Texla Equipment Solutions carries two lines of electric golf carts &mdash; Icon EV, loaded with premium features at no extra charge, and E-Z-GO, the name that has been building carts for the course and the neighborhood for decades.</p>
+        <p>Whichever you choose, you get the same thing from us: parts on the shelf, technicians who know the product, and a dealer that answers the phone.</p>
       </div>
       <div class="brand-intro-img">
-        <img src="img/icon-x-gallery1.jpg" alt="Icon Golf Cart">
+        <img src="img/icon-epic-gallery.jpg" alt="Golf carts at Texla Equipment">
       </div>
     </div>
   </div>
 </section>
 
-
-<!-- ICON X SERIES -->
+<!-- BRANDS -->
 <section class="lineup">
   <div class="container">
-    <h2 class="section-title light">ICON X SERIES</h2>
-    <p style="text-align:center; color: var(--text-muted); margin: -30px 0 40px; font-size: 16px;">The flagship. 10" multimedia display, CarPlay, soundbar, backup camera &mdash; dealer-adjustable ride height.</p>
-    <div class="lineup-grid">
+    <h2 class="section-title light">SHOP BY BRAND</h2>
+    <div class="lineup-grid" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); max-width: 980px; margin: 0 auto;">
 
-      <a href="icon-i20x.html" class="lineup-card-link"><div class="lineup-card">
+      <a href="icon-golf-carts.html" class="lineup-card-link"><div class="lineup-card">
         <div class="lineup-card-img" style="background: #fff;">
-          <img src="img/golf-carts/i20x/main.webp" alt="Icon i20X">
+          <img src="img/icon-golf-cart-card.jpg" alt="Icon EV golf carts">
         </div>
         <div class="lineup-card-body">
-          <span class="series-badge">NEW</span>
-          <h3>ICON i20X</h3>
+          <span class="series-badge">LUFKIN</span>
+          <h3>ICON EV</h3>
+          <p style="color: var(--text-muted); font-size: 15px; line-height: 1.7; margin-bottom: 18px;">Street-legal electric carts in 2, 4, and 6 passenger layouts. Eco Lithium battery, 10&quot; multimedia display, backup camera &mdash; standard. Includes the luxury EPIC FX series.</p>
           <div class="specs">
-            <div class="spec-row"><span class="label">Passengers</span><span class="value">2</span></div>
-            <div class="spec-row"><span class="label">Motor</span><span class="value">48V 5kW 3-Phase</span></div>
-            <div class="spec-row"><span class="label">Battery</span><span class="value">51V/105Ah Eco Lithium</span></div>
-            <div class="spec-row"><span class="label">Controller</span><span class="value">450A</span></div>
-            <div class="spec-row"><span class="label">Dimensions</span><span class="value">97.8" × 47.2" × 75.3"</span></div>
-            <div class="spec-row"><span class="label">Clearance</span><span class="value">4.3"</span></div>
-            <div class="spec-row"><span class="label">Weight</span><span class="value">1,150 lbs</span></div>
-            <div class="spec-row"><span class="label">Colors</span><span class="value">7 Metallic Options</span></div>
+            <div class="spec-row"><span class="label">Series</span><span class="value">ICON X &middot; EPIC FX</span></div>
+            <div class="spec-row"><span class="label">Models</span><span class="value">7</span></div>
+            <div class="spec-row"><span class="label">Battery</span><span class="value">Eco Lithium</span></div>
           </div>
-          <span class="btn-gold-sm">VIEW DETAILS <i class="fa-solid fa-arrow-right"></i></span>
+          <span class="btn-gold-sm">VIEW ICON LINEUP <i class="fa-solid fa-arrow-right"></i></span>
         </div>
       </div></a>
 
-      <a href="icon-i40x.html" class="lineup-card-link"><div class="lineup-card">
+      <a href="ezgo-golf-carts.html" class="lineup-card-link"><div class="lineup-card">
         <div class="lineup-card-img" style="background: #fff;">
-          <img src="img/golf-carts/i40x/main.webp" alt="Icon i40X">
+          <img src="img/golf-carts/ezgo-liberty4f/GlacierFreeze.webp" alt="E-Z-GO golf carts">
         </div>
         <div class="lineup-card-body">
-          <span class="series-badge">NEW</span>
-          <h3>ICON i40X</h3>
+          <span class="series-badge">LUFKIN</span>
+          <h3>E-Z-GO</h3>
+          <p style="color: var(--text-muted); font-size: 15px; line-height: 1.7; margin-bottom: 18px;">Lifted Express 4 carts on the Lufkin lot right now &mdash; four seats, 13.5 hp EFI gas, premium flip rear seat. See the actual units, by stock number.</p>
           <div class="specs">
-            <div class="spec-row"><span class="label">Passengers</span><span class="value">4</span></div>
-            <div class="spec-row"><span class="label">Motor</span><span class="value">48V 5kW 3-Phase</span></div>
-            <div class="spec-row"><span class="label">Battery</span><span class="value">51V/105Ah Eco Lithium</span></div>
-            <div class="spec-row"><span class="label">Controller</span><span class="value">450A</span></div>
-            <div class="spec-row"><span class="label">Dimensions</span><span class="value">114" × 47.2" × 75.3"</span></div>
-            <div class="spec-row"><span class="label">Clearance</span><span class="value">6.6"</span></div>
-            <div class="spec-row"><span class="label">Weight</span><span class="value">1,300 lbs</span></div>
-            <div class="spec-row"><span class="label">Colors</span><span class="value">7 Metallic Options</span></div>
+            <div class="spec-row"><span class="label">Model</span><span class="value">Express 4 &mdash; Lifted</span></div>
+            <div class="spec-row"><span class="label">In Stock</span><span class="value">4 carts</span></div>
+            <div class="spec-row"><span class="label">Power</span><span class="value">13.5 hp EFI Gas</span></div>
           </div>
-          <span class="btn-gold-sm">VIEW DETAILS <i class="fa-solid fa-arrow-right"></i></span>
-        </div>
-      </div></a>
-
-      <a href="icon-i40fx.html" class="lineup-card-link"><div class="lineup-card">
-        <div class="lineup-card-img" style="background: #fff;">
-          <img src="img/golf-carts/i40fx/main.webp" alt="Icon i40FX">
-        </div>
-        <div class="lineup-card-body">
-          <span class="series-badge">NEW</span>
-          <h3>ICON i40FX</h3>
-          <div class="specs">
-            <div class="spec-row"><span class="label">Passengers</span><span class="value">4</span></div>
-            <div class="spec-row"><span class="label">Motor</span><span class="value">48V 5kW 3-Phase</span></div>
-            <div class="spec-row"><span class="label">Battery</span><span class="value">51V/105Ah Eco Lithium</span></div>
-            <div class="spec-row"><span class="label">Controller</span><span class="value">450A</span></div>
-            <div class="spec-row"><span class="label">Dimensions</span><span class="value">120" × 51.2" × 79.2"</span></div>
-            <div class="spec-row"><span class="label">Clearance</span><span class="value">6.69"</span></div>
-            <div class="spec-row"><span class="label">Weight</span><span class="value">1,270 lbs</span></div>
-            <div class="spec-row"><span class="label">Colors</span><span class="value">7 Metallic Options</span></div>
-          </div>
-          <span class="btn-gold-sm">VIEW DETAILS <i class="fa-solid fa-arrow-right"></i></span>
-        </div>
-      </div></a>
-
-      <a href="icon-i60lx.html" class="lineup-card-link"><div class="lineup-card">
-        <div class="lineup-card-img" style="background: #fff;">
-          <img src="img/icon-i60l-black.jpg" alt="Icon i60LX">
-        </div>
-        <div class="lineup-card-body">
-          <span class="series-badge">NEW</span>
-          <h3>ICON i60LX</h3>
-          <div class="specs">
-            <div class="spec-row"><span class="label">Passengers</span><span class="value">6</span></div>
-            <div class="spec-row"><span class="label">Motor</span><span class="value">48V 5kW 3-Phase</span></div>
-            <div class="spec-row"><span class="label">Battery</span><span class="value">51V/105Ah Eco Lithium</span></div>
-            <div class="spec-row"><span class="label">Controller</span><span class="value">450A</span></div>
-            <div class="spec-row"><span class="label">Dimensions</span><span class="value">147.4" × 51.6" × 79.9"</span></div>
-            <div class="spec-row"><span class="label">Clearance</span><span class="value">6.6"</span></div>
-            <div class="spec-row"><span class="label">Weight</span><span class="value">1,560 lbs</span></div>
-            <div class="spec-row"><span class="label">Colors</span><span class="value">7 Metallic Options</span></div>
-          </div>
-          <span class="btn-gold-sm">VIEW DETAILS <i class="fa-solid fa-arrow-right"></i></span>
+          <span class="btn-gold-sm">VIEW E-Z-GO INVENTORY <i class="fa-solid fa-arrow-right"></i></span>
         </div>
       </div></a>
 
@@ -387,103 +367,15 @@ a.lineup-card-link { text-decoration: none; color: inherit; display: block; }
   </div>
 </section>
 
-<!-- EPIC FX SERIES -->
-<section class="lineup" style="background: var(--dark);">
-  <div class="container">
-    <h2 class="section-title light">EPIC FX SERIES</h2>
-    <p style="text-align:center; color: var(--text-muted); margin: -30px 0 40px; font-size: 16px;">Luxury redefined. 6.3kW motor, marine-grade sound, wireless charging, backup camera &mdash; lifted suspension standard.</p>
-    <div class="lineup-grid">
-
-      <a href="epic-e20fx.html" class="lineup-card-link"><div class="lineup-card">
-        <div class="lineup-card-img" style="background: #fff;">
-          <img src="img/golf-carts/e20fx/card.webp" alt="Epic E20FX">
-        </div>
-        <div class="lineup-card-body">
-          <span class="series-badge" style="background: rgba(200,149,46,0.15); color: var(--gold);">LUXURY</span>
-          <h3>EPIC E20FX</h3>
-          <div class="specs">
-            <div class="spec-row"><span class="label">Passengers</span><span class="value">2</span></div>
-            <div class="spec-row"><span class="label">Motor</span><span class="value">6.3kW AC</span></div>
-            <div class="spec-row"><span class="label">Battery</span><span class="value">51.2V/105Ah Eco Lithium</span></div>
-            <div class="spec-row"><span class="label">Controller</span><span class="value">450A</span></div>
-            <div class="spec-row"><span class="label">Wheels</span><span class="value">12" Premium</span></div>
-            <div class="spec-row"><span class="label">Dimensions</span><span class="value">119" × 56" × 57"</span></div>
-            <div class="spec-row"><span class="label">Clearance</span><span class="value">6.5"</span></div>
-            <div class="spec-row"><span class="label">Weight</span><span class="value">1,215 lbs</span></div>
-            <div class="spec-row"><span class="label">Colors</span><span class="value">7 Metallic Options</span></div>
-          </div>
-          <p style="font-size: 12px; color: var(--text-muted); margin: 12px 0;">Wireless charging, backup camera, marine sound, roof lighting, convertible to 4-seat</p>
-          <span class="btn-gold-sm">VIEW DETAILS <i class="fa-solid fa-arrow-right"></i></span>
-        </div>
-      </div></a>
-
-      <a href="epic-e40fx.html" class="lineup-card-link"><div class="lineup-card">
-        <div class="lineup-card-img" style="background: #fff;">
-          <img src="img/golf-carts/e40fx/card.webp" alt="Epic E40FX">
-        </div>
-        <div class="lineup-card-body">
-          <span class="series-badge" style="background: rgba(200,149,46,0.15); color: var(--gold);">LUXURY</span>
-          <h3>EPIC E40FX</h3>
-          <div class="specs">
-            <div class="spec-row"><span class="label">Passengers</span><span class="value">4</span></div>
-            <div class="spec-row"><span class="label">Motor</span><span class="value">6.3kW AC</span></div>
-            <div class="spec-row"><span class="label">Battery</span><span class="value">51V/105Ah Eco Lithium</span></div>
-            <div class="spec-row"><span class="label">Controller</span><span class="value">450A</span></div>
-            <div class="spec-row"><span class="label">Wheels</span><span class="value">14" Premium</span></div>
-            <div class="spec-row"><span class="label">Dimensions</span><span class="value">119" × 56" × 57"</span></div>
-            <div class="spec-row"><span class="label">Clearance</span><span class="value">6.5"</span></div>
-            <div class="spec-row"><span class="label">Weight</span><span class="value">1,215 lbs</span></div>
-            <div class="spec-row"><span class="label">Colors</span><span class="value">6 Metallic Options</span></div>
-          </div>
-          <p style="font-size: 12px; color: var(--text-muted); margin: 12px 0;">Marine-grade sound, accent lighting, lifted suspension standard, expansive storage</p>
-          <span class="btn-gold-sm">VIEW DETAILS <i class="fa-solid fa-arrow-right"></i></span>
-        </div>
-      </div></a>
-
-      <a href="epic-e60fx.html" class="lineup-card-link"><div class="lineup-card">
-        <div class="lineup-card-img" style="background: #fff;">
-          <img src="img/icon-i60l-white.jpg" alt="Epic E60FX">
-        </div>
-        <div class="lineup-card-body">
-          <span class="series-badge" style="background: rgba(200,149,46,0.15); color: var(--gold);">LUXURY</span>
-          <h3>EPIC E60FX</h3>
-          <div class="specs">
-            <div class="spec-row"><span class="label">Passengers</span><span class="value">6</span></div>
-            <div class="spec-row"><span class="label">Motor</span><span class="value">6.3kW AC</span></div>
-            <div class="spec-row"><span class="label">Battery</span><span class="value">51.2V/105Ah Eco Lithium</span></div>
-            <div class="spec-row"><span class="label">Controller</span><span class="value">450A</span></div>
-            <div class="spec-row"><span class="label">Wheels</span><span class="value">14" Premium</span></div>
-            <div class="spec-row"><span class="label">Dimensions</span><span class="value">119" × 56" × 57"</span></div>
-            <div class="spec-row"><span class="label">Clearance</span><span class="value">6.5"</span></div>
-            <div class="spec-row"><span class="label">Weight</span><span class="value">1,215 lbs</span></div>
-            <div class="spec-row"><span class="label">Colors</span><span class="value">6 Metallic Options</span></div>
-          </div>
-          <p style="font-size: 12px; color: var(--text-muted); margin: 12px 0;">Wireless charging, backup camera, marine sound, foldable rear bench, lit trim</p>
-          <span class="btn-gold-sm">VIEW DETAILS <i class="fa-solid fa-arrow-right"></i></span>
-        </div>
-      </div></a>
-
-    </div>
-  </div>
-</section>
-
-<!-- WARRANTY -->
+<!-- INVENTORY CALLOUT -->
 <section class="warranty-section">
   <div class="container">
-    <h2 class="section-title light">WARRANTY COVERAGE</h2>
-    <div class="warranty-grid">
-      <div class="warranty-card">
-        <span class="badge standard">MANUFACTURER</span>
-        <h3>Limited Warranty</h3>
-        <p class="coverage">3 Years</p>
-        <p>Comprehensive manufacturer warranty on all new Icon EV golf carts (2023+ models). Covers parts and manufacturing defects.</p>
-      </div>
-      <div class="warranty-card">
-        <span class="badge battery">BATTERY</span>
-        <h3>Eco Lithium Battery</h3>
-        <p class="coverage">8&ndash;10 Years</p>
-        <p>Industry-leading battery warranty. Eco Lithium batteries are maintenance-free with no watering, no acid, and fast charging.</p>
-      </div>
+    <h2 class="section-title light">ON THE LOT RIGHT NOW</h2>
+    <p style="text-align:center; color: var(--text-muted); margin: -30px auto 40px; font-size: 16px; max-width: 720px;">
+      Our E-Z-GO carts are listed unit by unit &mdash; year, color, and what each one is fitted with &mdash; so you can see exactly what is available before you drive out.
+    </p>
+    <div style="text-align:center;">
+      <a href="ezgo-golf-carts.html" class="btn-white">VIEW E-Z-GO INVENTORY <i class="fa-solid fa-arrow-right"></i></a>
     </div>
   </div>
 </section>
@@ -491,7 +383,7 @@ a.lineup-card-link { text-decoration: none; color: inherit; display: block; }
 <!-- CTA -->
 <section class="cta">
   <div class="container">
-    <h2>READY TO DRIVE AN ICON?</h2>
+    <h2>READY FOR A TEST DRIVE?</h2>
     <p class="cta-sub">Contact us for pricing, availability, and to schedule a test drive.</p>
     <div class="cta-phones">
       <a href="tel:4097841200" class="cta-phone-btn"><i class="fa-solid fa-phone"></i> (409) 784-1200</a>

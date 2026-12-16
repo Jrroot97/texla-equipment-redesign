@@ -309,6 +309,8 @@ button { cursor: pointer; font-family: inherit; border: none; }
   padding: 13px;
   font-size: 13px;
 }
+.financing-popup .financing-msg { color: #ddd; font-size: 14px; line-height: 1.6; margin: 4px 0 0; }
+.financing-popup .financing-msg a { color: var(--gold); }
 .financing-popup .dismiss {
   display: block;
   text-align: center;
@@ -901,7 +903,27 @@ button { cursor: pointer; font-family: inherit; border: none; }
   font-size: 7.5px;
   letter-spacing: 3.5px;
 }
+
+/* ===== NAV LAYERING + HOVER BRIDGE ===== */
+.header { z-index: 2000; }
+.dropdown { z-index: 2001; transition: opacity 0.2s, transform 0.2s; }
+.dropdown::before { content: ''; position: absolute; top: -10px; left: 0; width: 100%; height: 10px; }
+.sub-dropdown { z-index: 2002; transition: opacity 0.2s, transform 0.2s; }
+.sub-dropdown::before { content: ''; position: absolute; top: 0; left: -14px; width: 14px; height: 100%; }
+.nav-item:hover .dropdown, .sub-group:hover .sub-dropdown { pointer-events: auto; }
+/* ===== 3RD-LEVEL FLYOUT (New Forklifts > brand) ===== */
+.sub-dropdown .fly-group { position: relative; }
+.sub-dropdown .fly-group > a::after { content: '\203A'; float: right; opacity: 0.5; }
+.sub-dropdown .fly-out {
+  position: absolute; left: 100%; top: -9px; background: var(--dark); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px; min-width: 200px; padding: 8px 0; opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateX(8px); transition: opacity 0.2s, transform 0.2s; box-shadow: 0 12px 40px rgba(0,0,0,0.4); z-index: 2003;
+}
+.sub-dropdown .fly-out::before { content: ''; position: absolute; top: 0; left: -14px; width: 14px; height: 100%; }
+.sub-dropdown .fly-group:hover .fly-out { opacity: 1; visibility: visible; transform: translateX(0); pointer-events: auto; }
 </style>
+<meta name="google-site-verification" content="oMPjz3s1vWbZJUFEQkvT4fEOS-DdzmSSLzfz7IzQM24" />
+<script src="js/analytics.js" defer></script>
 </head>
 <body>
 
@@ -916,18 +938,28 @@ button { cursor: pointer; font-family: inherit; border: none; }
         <a href="equipment.html">Equipment <i class="fa-solid fa-chevron-down"></i></a>
         <div class="dropdown">
           <div class="sub-group">
-            <a href="inventory.html">Forklifts</a>
+            <a href="new-forklifts.html">Forklifts</a>
             <div class="sub-dropdown">
-              <a href="inventory.html">New Forklifts</a>
+              <div class="fly-group">
+                <a href="new-forklifts.html">New Forklifts</a>
+                <div class="fly-out">
+                  <a href="new-forklifts.html">All New Forklifts</a>
+                  <a href="inventory.html">LiuGong</a>
+                  <a href="noblelift-forklifts.html">Noblelift</a>
+                </div>
+              </div>
               <a href="used.html">Used Forklifts</a>
             </div>
           </div>
           <div class="sub-group">
             <a href="golf-carts.html">Golf Carts</a>
             <div class="sub-dropdown">
-              <a href="golf-carts.html">Icon Golf Carts (Lufkin)</a>
+              <a href="golf-carts.html">All Golf Carts</a>
+              <a href="icon-golf-carts.html">Icon Golf Carts (Lufkin)</a>
+              <a href="ezgo-golf-carts.html">E-Z-GO Golf Carts (Lufkin)</a>
             </div>
           </div>
+          <a href="scissor-lifts.html">Scissor Lifts</a>
         </div>
       </div>
       <div class="nav-item"><a href="rentals.html">Rentals</a></div>
@@ -994,10 +1026,11 @@ button { cursor: pointer; font-family: inherit; border: none; }
   <h3>NEED FINANCING?</h3>
   <p class="rate-highlight">Get rates starting at 0%</p>
   <form id="financingForm" onsubmit="submitFinancing(event)">
-    <input type="text" placeholder="Full Name" required>
-    <input type="text" placeholder="Company Name">
-    <input type="tel" placeholder="Phone Number" required>
-    <input type="email" placeholder="Email Address" required>
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="text" name="company" placeholder="Company Name">
+    <input type="tel" name="phone" placeholder="Phone Number" required>
+    <input type="email" name="email" placeholder="Email Address" required>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0;">
     <button type="submit" class="btn-gold">REQUEST FINANCING INFO</button>
   </form>
   <span class="dismiss" onclick="closeFinancing()">No Thanks, I'll Pass</span>
@@ -1014,7 +1047,7 @@ button { cursor: pointer; font-family: inherit; border: none; }
         <div class="service-card-body">
           <h3>EQUIPMENT SALES</h3>
           <p>New and used forklifts from trusted brands.</p>
-          <a href="inventory.html" class="card-link">VIEW INVENTORY <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="new-forklifts.html" class="card-link">VIEW INVENTORY <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </div>
       <div class="service-card">
@@ -1039,11 +1072,11 @@ button { cursor: pointer; font-family: inherit; border: none; }
       </div>
       <div class="service-card">
         <div class="service-card-img">
-          <img src="img/icon-golf-cart.jpg" alt="Icon Golf Carts" style="width: 100%; height: 100%; object-fit: cover;">
+          <img src="img/icon-golf-cart-lot.jpg" alt="Golf carts at Texla Equipment" style="width: 100%; height: 100%; object-fit: cover;">
         </div>
         <div class="service-card-body">
-          <h3>ICON GOLF CARTS</h3>
-          <p>Electric golf carts built for performance and style.</p>
+          <h3>ICON &amp; E-Z-GO GOLF CARTS</h3>
+          <p>Electric and gas golf carts for work and play.</p>
           <a href="golf-carts.html" class="card-link">VIEW GOLF CARTS <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </div>
@@ -1284,8 +1317,35 @@ function closeFinancing() {
 }
 function submitFinancing(e) {
   e.preventDefault();
-  window.open('https://apply.peacsolutions.com/auth/EF?partnerid=4097810KQMFDYA1', '_blank');
-  closeFinancing();
+  var form = e.target;
+  var button = form.querySelector('button[type="submit"]');
+  var data = new FormData(form);
+  data.append('form', 'Financing');
+  data.append('page', location.pathname);
+  button.disabled = true;
+  button.textContent = 'SENDING...';
+  fetch('contact.php', { method: 'POST', body: data })
+    .then(function (r) { return r.json(); })
+    .then(function (res) {
+      if (!res.ok) throw new Error(res.error || 'send failed');
+      if (window.texlaTrack) texlaTrack('generate_lead', { form: 'Financing' });
+      showFinancingMessage(true);
+    })
+    .catch(function () { showFinancingMessage(false); });
+}
+// Replaces the form with a thank-you, or with a call-us fallback if the send failed.
+function showFinancingMessage(ok) {
+  var form = document.getElementById('financingForm');
+  var msg = document.createElement('p');
+  msg.className = 'financing-msg';
+  msg.innerHTML = ok
+    ? 'Thanks! Our sales team will reach out shortly with financing options.'
+    : 'Sorry, that didn\'t go through. Please call Beaumont at <a href="tel:4097841200">(409) 784-1200</a>, Lufkin at <a href="tel:9363121200">(936) 312-1200</a>, or email <a href="mailto:sales@texlaequipment.com?subject=Financing%20Request">sales@texlaequipment.com</a>.';
+  form.replaceWith(msg);
+  var dismiss = document.querySelector('.financing-popup .dismiss');
+  dismiss.textContent = 'Close';
+  // Don't show the popup again this visit once they've asked.
+  if (ok) sessionStorage.setItem('financingDismissed', '1');
 }
 if (sessionStorage.getItem('financingDismissed')) {
   document.getElementById('financingPopup').classList.add('hidden');

@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Forklifts | LiuGong &amp; Noblelift | Texla Equipment Solutions</title>
+<meta name="description" content="Browse new LiuGong and Noblelift forklifts - diesel, LP, and electric models. Sales, service, and parts in Beaumont and Lufkin, Texas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Montserrat', sans-serif;
+  color: #fff;
+  background: #0d0d1a;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; font-family: inherit; border: none; }
+
+/* ===== VARIABLES ===== */
+:root {
+  --dark: #1a1a2e;
+  --darker: #0d0d1a;
+  --gold: #E38929;
+  --gold-hover: #f09a3a;
+  --white: #ffffff;
+  --light-gray: #f4f4f4;
+  --mid-gray: #e0e0e0;
+  --text-muted: #b0b0b0;
+  --section-dark: #12121f;
+  --card-bg: #1e1e32;
+  --max-width: 1280px;
+}
+
+/* ===== UTILITY ===== */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: var(--darker);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 72px;
+}
+.logo {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+.logo span { color: var(--gold); }
+
+.nav { display: flex; align-items: center; gap: 0; }
+.nav-item {
+  position: relative;
+  padding: 0 16px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+}
+.nav-item > a {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--white);
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.nav-item > a:hover { color: var(--gold); }
+.nav-item > a .fa-chevron-down { font-size: 9px; opacity: 0.6; }
+.nav-item.active > a { color: var(--gold); }
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--dark);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px;
+  min-width: 220px;
+  padding: 8px 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: all 0.2s;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+}
+.nav-item:hover .dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.dropdown a {
+  display: block;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #ccc;
+  transition: all 0.15s;
+}
+.dropdown a:hover {
+  color: var(--gold);
+  background: rgba(200,149,46,0.08);
+}
+.dropdown .sub-group { position: relative; }
+.dropdown .sub-group > a::after { content: '›'; float: right; opacity: 0.5; }
+.dropdown .sub-dropdown {
+  position: absolute; left: 100%; top: 0; background: var(--dark); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px; min-width: 200px; padding: 8px 0; opacity: 0; visibility: hidden;
+  transform: translateX(8px); transition: all 0.2s; box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+}
+.dropdown .sub-group:hover .sub-dropdown { opacity: 1; visibility: visible; transform: translateX(0); }
+
+.header-phones {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.header-phones a {
+  color: var(--gold);
+  transition: color 0.2s;
+}
+.header-phones a:hover { color: var(--gold-hover); }
+.header-phones .divider {
+  width: 1px;
+  height: 20px;
+  background: rgba(255,255,255,0.15);
+}
+
+.mobile-toggle {
+  display: none;
+  background: none;
+  color: #fff;
+  font-size: 24px;
+  padding: 8px;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  margin-top: 72px;
+  background: linear-gradient(135deg, #0a0a18 0%, #151528 50%, #0d0d1a 100%);
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(200,149,46,0.06) 0%, transparent 60%);
+  opacity: 0.4;
+}
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 80px 24px;
+  width: 100%;
+  text-align: center;
+}
+.hero h1 {
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+.hero .subtitle {
+  font-size: 18px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ===== FILTER TABS ===== */
+.filter-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px 0 0;
+  background: var(--section-dark);
+}
+.filter-tab {
+  padding: 12px 32px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: var(--card-bg);
+  color: var(--text-muted);
+  border-radius: 4px;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.filter-tab:hover { color: #fff; }
+.filter-tab.active {
+  background: var(--gold);
+  color: #fff;
+}
+
+/* ===== EQUIPMENT GRID ===== */
+.equipment-section {
+  padding: 40px 0 80px;
+  background: var(--section-dark);
+}
+.equipment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.equip-card {
+  background: var(--card-bg);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.equip-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.3);
+}
+.equip-card-img {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+  color: rgba(200,149,46,0.25);
+}
+.equip-card-body {
+  padding: 24px 20px;
+}
+.equip-card-body .model-name {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+.equip-card-body .specs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+.equip-card-body .spec-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.equip-card-body .spec-row .label {
+  color: var(--text-muted);
+}
+.equip-card-body .spec-row .value {
+  font-weight: 600;
+}
+.equip-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.equip-card-actions .spec-link {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.equip-card-actions .spec-link:hover { color: var(--gold-hover); }
+.btn-gold-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--gold);
+  color: #fff;
+  padding: 10px 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+.btn-gold-sm:hover { background: var(--gold-hover); transform: translateY(-1px); }
+
+/* ===== FUEL BADGE ===== */
+.fuel-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 3px;
+  margin-bottom: 12px;
+}
+.fuel-badge.diesel { background: rgba(59,130,246,0.15); color: #60a5fa; }
+.fuel-badge.lp { background: rgba(234,179,8,0.15); color: #facc15; }
+.fuel-badge.electric { background: rgba(34,197,94,0.15); color: #4ade80; }
+
+/* ===== WARRANTY ===== */
+.warranty-section { padding: 80px 0; background: var(--dark); }
+.warranty-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 800px; margin: 0 auto; }
+.warranty-card { background: var(--card-bg); border-radius: 10px; padding: 36px 32px; border: 1px solid rgba(255,255,255,0.06); }
+.warranty-card .badge { display: inline-block; padding: 4px 12px; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; border-radius: 3px; margin-bottom: 16px; }
+.warranty-card .badge.standard { background: rgba(200,149,46,0.15); color: var(--gold); }
+.warranty-card .badge.extended { background: rgba(34,197,94,0.15); color: #4ade80; }
+.warranty-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+.warranty-card .coverage { font-size: 28px; font-weight: 900; color: var(--gold); margin-bottom: 12px; }
+.warranty-card p { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+
+/* ===== CTA ===== */
+.cta {
+  padding: 64px 0;
+  background: linear-gradient(135deg, var(--gold) 0%, #a67a20 100%);
+  text-align: center;
+}
+.cta h2 {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.cta .cta-sub {
+  font-size: 16px;
+  opacity: 0.9;
+  margin-bottom: 28px;
+}
+.cta-phones {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.cta-phone-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  padding: 12px 28px;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+.cta-phone-btn:hover { background: rgba(255,255,255,0.25); }
+.btn-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  color: var(--dark);
+  padding: 14px 36px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+.btn-white:hover { background: #f0f0f0; transform: translateY(-1px); }
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--darker);
+  padding: 48px 0 0;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.footer-logo {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.footer-logo span { color: var(--gold); }
+.footer-nav {
+  display: flex;
+  gap: 28px;
+}
+.footer-nav a {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #888;
+  transition: color 0.2s;
+}
+.footer-nav a:hover { color: var(--gold); }
+.footer-social {
+  display: flex;
+  gap: 12px;
+}
+.footer-social a {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+  font-size: 16px;
+  transition: all 0.2s;
+}
+.footer-social a:hover { background: var(--gold); color: #fff; }
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  color: #555;
+  font-size: 12px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer-legal {
+  display: flex;
+  gap: 20px;
+}
+.footer-legal a { color: #555; transition: color 0.2s; }
+.footer-legal a:hover { color: var(--gold); }
+
+/* ===== MOBILE MENU ===== */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 72px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--darker);
+  z-index: 999;
+  padding: 24px;
+  overflow-y: auto;
+}
+.mobile-menu.open { display: block; }
+.mobile-menu a {
+  display: block;
+  padding: 14px 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ccc;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.mobile-menu a:hover { color: var(--gold); }
+.mobile-menu .mobile-phones {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.mobile-menu .mobile-phones a {
+  color: var(--gold);
+  border: none;
+  font-size: 16px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .nav, .header-phones { display: none; }
+  .mobile-toggle { display: block; }
+  .hero h1 { font-size: 36px; }
+  .equipment-grid { grid-template-columns: 1fr 1fr; }
+  .filter-tabs { flex-wrap: wrap; }
+}
+@media (max-width: 600px) {
+  .hero h1 { font-size: 28px; }
+  .hero .subtitle { font-size: 16px; }
+  .equipment-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
+  .cta h2 { font-size: 24px; }
+  .footer-nav { flex-wrap: wrap; gap: 16px; }
+}
+/* Text Logo Styles */
+.logo {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.logo-text {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+}
+.logo-icon {
+  color: #c8952e;
+  width: 26px;
+  height: 22px;
+  margin: 0 2px;
+  vertical-align: middle;
+}
+.logo-sub {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: #c8952e;
+  margin-top: 2px;
+}
+.footer-logo .logo-text {
+  font-size: 22px;
+}
+.footer-logo .logo-icon {
+  width: 20px;
+  height: 17px;
+}
+.footer-logo .logo-sub {
+  font-size: 7.5px;
+  letter-spacing: 3.5px;
+}
+
+/* ===== NAV LAYERING + HOVER BRIDGE ===== */
+.header { z-index: 2000; }
+.dropdown { z-index: 2001; transition: opacity 0.2s, transform 0.2s; }
+.dropdown::before { content: ''; position: absolute; top: -10px; left: 0; width: 100%; height: 10px; }
+.sub-dropdown { z-index: 2002; transition: opacity 0.2s, transform 0.2s; }
+.sub-dropdown::before { content: ''; position: absolute; top: 0; left: -14px; width: 14px; height: 100%; }
+.nav-item:hover .dropdown, .sub-group:hover .sub-dropdown { pointer-events: auto; }
+/* ===== 3RD-LEVEL FLYOUT (New Forklifts > brand) ===== */
+.sub-dropdown .fly-group { position: relative; }
+.sub-dropdown .fly-group > a::after { content: '\203A'; float: right; opacity: 0.5; }
+.sub-dropdown .fly-out {
+  position: absolute; left: 100%; top: -9px; background: var(--dark); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px; min-width: 200px; padding: 8px 0; opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateX(8px); transition: opacity 0.2s, transform 0.2s; box-shadow: 0 12px 40px rgba(0,0,0,0.4); z-index: 2003;
+}
+.sub-dropdown .fly-out::before { content: ''; position: absolute; top: 0; left: -14px; width: 14px; height: 100%; }
+.sub-dropdown .fly-group:hover .fly-out { opacity: 1; visibility: visible; transform: translateX(0); pointer-events: auto; }
+
+/* ===== BRAND LABEL + BRAND TABS ===== */
+.stock-badge { display: inline-block; padding: 4px 10px; font-size: 10px; font-weight: 700; letter-spacing: 1px; border-radius: 3px; margin: 0 0 12px 6px; background: rgba(200,149,46,0.15); color: var(--gold); }
+.card-brand { font-size: 11px; font-weight: 700; letter-spacing: 2px; color: var(--gold); margin-bottom: 4px; }
+.brand-tabs { padding-top: 40px; }
+.brand-tabs + .filter-tabs { padding-top: 14px; }
+.brand-intro { background: var(--section-dark); padding: 56px 0 8px; }
+.brand-intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.brand-intro-card { display: block; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 28px; background: rgba(255,255,255,0.02); color: #fff; transition: border-color 0.2s; }
+.brand-intro-card:hover { border-color: var(--gold); }
+.brand-intro-card h3 { font-size: 20px; font-weight: 800; letter-spacing: 1px; margin-bottom: 8px; }
+.brand-intro-card p { color: #aaa; font-size: 14px; line-height: 1.6; margin-bottom: 14px; }
+.brand-intro-card span { color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+@media (max-width: 768px) { .brand-intro-grid { grid-template-columns: 1fr; } }
+</style>
+<script src="js/analytics.js" defer></script>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <img src="img/logo_primary.png" alt="Texla Equipment" style="max-height: 50px; filter: brightness(0) invert(1);">
+    </a>
+    <nav class="nav">
+      <div class="nav-item active">
+        <a href="equipment.html">Equipment <i class="fa-solid fa-chevron-down"></i></a>
+        <div class="dropdown">
+          <div class="sub-group">
+            <a href="new-forklifts.html">Forklifts</a>
+            <div class="sub-dropdown">
+              <div class="fly-group">
+                <a href="new-forklifts.html">New Forklifts</a>
+                <div class="fly-out">
+                  <a href="new-forklifts.html">All New Forklifts</a>
+                  <a href="inventory.html">LiuGong</a>
+                  <a href="noblelift-forklifts.html">Noblelift</a>
+                </div>
+              </div>
+              <a href="used.html">Used Forklifts</a>
+            </div>
+          </div>
+          <div class="sub-group">
+            <a href="golf-carts.html">Golf Carts</a>
+            <div class="sub-dropdown">
+              <a href="golf-carts.html">All Golf Carts</a>
+              <a href="icon-golf-carts.html">Icon Golf Carts (Lufkin)</a>
+              <a href="ezgo-golf-carts.html">E-Z-GO Golf Carts (Lufkin)</a>
+            </div>
+          </div>
+          <a href="scissor-lifts.html">Scissor Lifts</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="rentals.html">Rentals</a>
+      </div>
+      <div class="nav-item"><a href="service.html">Service</a></div>
+      <div class="nav-item">
+        <a href="parts.html">Parts</a>
+      </div>
+      <div class="nav-item">
+        <a href="about.html">About</a>
+      </div>
+    </nav>
+    <div class="header-phones">
+      <span>BEAUMONT</span> <a href="tel:4097841200">(409) 784-1200</a>
+      <div class="divider"></div>
+      <span>LUFKIN</span> <a href="tel:9363121200">(936) 312-1200</a>
+    </div>
+    <button class="mobile-toggle" onclick="toggleMobile()" aria-label="Toggle menu">
+      <i class="fa-solid fa-bars" id="menuIcon"></i>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="new-forklifts.html">New Equipment</a>
+  <a href="used.html">Used Equipment</a>
+  <a href="rentals.html">Rentals</a>
+  <a href="service.html">Service</a>
+  <a href="parts.html">Parts</a>
+  <a href="about.html">About</a>
+  <div class="mobile-phones">
+    <a href="tel:4097841200"><i class="fa-solid fa-phone"></i> Beaumont: (409) 784-1200</a>
+    <a href="tel:9363121200"><i class="fa-solid fa-phone"></i> Lufkin: (936) 312-1200</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <h1>NEW FORKLIFTS</h1>
+    <p class="subtitle">LiuGong &amp; Noblelift &mdash; Sales &amp; Support Across Southeast Texas</p>
+  </div>
+</section>
+
+<!-- FILTER TABS -->
+<div class="filter-tabs brand-tabs" data-value="all">
+  <button class="filter-tab active" onclick="filterEquip('all', this)">All Brands</button>
+  <button class="filter-tab" onclick="filterEquip('liugong', this)">LiuGong</button>
+  <button class="filter-tab" onclick="filterEquip('noblelift', this)">Noblelift</button>
+</div>
+<div class="filter-tabs fuel-tabs" data-value="all">
+  <button class="filter-tab active" onclick="filterEquip('all', this)">All Fuel Types</button>
+  <button class="filter-tab" onclick="filterEquip('diesel', this)">Diesel / LP</button>
+  <button class="filter-tab" onclick="filterEquip('electric', this)">Electric</button>
+</div>
+
+<!-- EQUIPMENT GRID -->
+<section class="equipment-section">
+  <div class="container">
+    <div class="equipment-grid" id="equipGrid">
+
+      <!-- DIESEL / LP FORKLIFTS -->
+      <div class="equip-card" data-brand="liugong" data-type="diesel">
+        <div class="equip-card-img" style="background: linear-gradient(135deg, #1a2535, #0f1822);">
+          <img src="img/products/card-forklift-clg2025g-c-v2.jpg" alt="CLG2025G-C" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="equip-card-body">
+          <span class="fuel-badge lp">LP</span>
+          <p class="card-brand">LIUGONG</p>
+          <h3 class="model-name">CLG2025G-C</h3>
+          <div class="specs">
+            <div class="spec-row"><span class="label">Capacity</span><span class="value">5,000 LB</span></div>
+            <div class="spec-row"><span class="label">Tires</span><span class="value">Cushion</span></div>
+            <div class="spec-row"><span class="label">Engine</span><span class="value">Kubota</span></div>
+          </div>
+          <div class="equip-card-actions">
+            <a href="https://www.liugongna.com/assets/liugong/images/Models/material-handling/clg2025g-20250219-c.pdf" target="_blank" class="spec-link">VIEW SPEC SHEET</a>
+            <a href="mailto:sales@texlaequipment.com?subject=Quote Request: CLG2025G-C" class="btn-gold-sm">REQUEST QUOTE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="equip-card" data-brand="liugong" data-type="diesel">
+        <div class="equip-card-img" style="background: linear-gradient(135deg, #25201a, #18140f);">
+          <img src="img/products/card-forklift-clg2030g-3-v2.jpg" alt="CLG2030G-C" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="equip-card-body">
+          <span class="fuel-badge lp">LP</span>
+          <p class="card-brand">LIUGONG</p>
+          <h3 class="model-name">CLG2030G-C</h3>
+          <div class="specs">
+            <div class="spec-row"><span class="label">Capacity</span><span class="value">6,000 LB</span></div>
+            <div class="spec-row"><span class="label">Tires</span><span class="value">Cushion</span></div>
+            <div class="spec-row"><span class="label">Engine</span><span class="value">Kubota</span></div>
+          </div>
+          <div class="equip-card-actions">
+            <a href="https://www.liugongna.com/assets/liugong/images/Models/material-handling/26-specs-clg2030g.pdf" target="_blank" class="spec-link">VIEW SPEC SHEET</a>
+            <a href="mailto:sales@texlaequipment.com?subject=Quote Request: CLG2030G-C" class="btn-gold-sm">REQUEST QUOTE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="equip-card" data-brand="liugong" data-type="diesel">
+        <div class="equip-card-img" style="background: linear-gradient(135deg, #1a2520, #0f1815);">
+          <img src="img/products/card-forklift-clg2030g-3-v2.jpg" alt="CLG2032G-C" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="equip-card-body">
+          <span class="fuel-badge lp">LP</span>
+          <p class="card-brand">LIUGONG</p>
+          <h3 class="model-name">CLG2032G-C</h3>
+          <div class="specs">
+            <div class="spec-row"><span class="label">Capacity</span><span class="value">6,500 LB</span></div>
+            <div class="spec-row"><span class="label">Tires</span><span class="value">Cushion</span></div>
+            <div class="spec-row"><span class="label">Engine</span><span class="value">Kubota</span></div>
+          </div>
+          <div class="equip-card-actions">
+            <a href="https://www.liugongna.com/assets/liugong/images/Models/Forklifts/Material-Handling-Range-Brochure-Oct142022-small.pdf" target="_blank" class="spec-link">VIEW SPEC SHEET</a>
+            <a href="mailto:sales@texlaequipment.com?subject=Quote Request: CLG2032G-C" class="btn-gold-sm">REQUEST QUOTE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="equip-card" data-brand="liugong" data-type="diesel">
+        <div class="equip-card-img" style="background: linear-gradient(135deg, #251a1a, #180f0f);">
+          <img src="img/products/card-forklift-clg2025g-c-v2.jpg" alt="CLG2025G-LP" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="equip-card-body">
+          <span class="fuel-badge lp">LP</span>
+          <p class="card-brand">LIUGONG</p>
+          <h3 class="model-name">CLG2025G-LP</h3>
+          <div class="specs">
+            <div class="spec-row"><span class="label">Capacity</span><span class="value">5,000 LB</span></div>
+            <div class="spec-row"><span class="label">Tires</span><span class="value">Pneumatic</span></div>
+            <div class="spec-row"><span class="label">Engine</span><span class="value">Kubota</span></div>
+          </div>
+          <div class="equip-card-actions">
+            <a href="https://www.liugongna.com/assets/liugong/images/Models/Forklifts/specsheet-2025g-3-c-10-18-23.pdf" target="_blank" class="spec-link">VIEW SPEC SHEET</a>
+            <a href="mailto:sales@texlaequipment.com?subject=Quote Request: CLG2025G-LP" class="btn-gold-sm">REQUEST QUOTE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="equip-card" data-brand="liugong" data-type="diesel">
+        <div class="equip-card-img" style="background: linear-gradient(135deg, #1a1a25, #0f0f18);">
+          <img src="img/products/CLG2025H_Stock.jpg" alt="CLG2025H" style="width: 100%; height: 100%; object-fit: contain; background: white; transform: scale(1.15);">
+        </div>
+        <div class="equip-card-body">
+          <span class="fuel-badge diesel">DIESEL</span>
+          <p class="card-brand">LIUGONG</p>
+          <h3 class="model-name">CLG2025H</h3>
+          <div class="specs">
+            <div class="spec-row"><span class="label">Capacity</span><span class="value">5,000 LB</span></div>
+            <div class="spec-row"><span class="label">Tires</span><span class="value">Pneumatic</span></div>
+            <div class="spec-row"><span class="label">Engine</span><span class="value">Kubota</span></div>
+          </div>
+          <div class="equip-card-actions">
+            <a href="https://www.liugongna.com/assets/liugong/images/Models/Forklifts/fl_c-series_catalog_-_rp_1.pdf" target="_blank" class="spec-link">VIEW SPEC SHEET</a>
+            <a href="mailto:sales@texlaequipment.com?subject=Quote Request: CLG2025H" class="btn-gold-sm">REQUEST QUOTE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="equip-card" data-brand="liugong" data-type="diesel">
+        <div class="equip-card-img" style="background: linear-gradient(135deg, #1a2535, #0f1822);">
+          <img src="img/products/card-forklift-clg2030g-3-v2.jpg" alt="CLG2030G-LP" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="equip-card-body">
+          <span class="fuel-badge lp">LP</span>
+          <p class="card-brand">LIUGONG</p>
+          <h3 class="model-name">CLG2030G-LP</h3>
+          <div class="specs">
+            <div class="spec-row"><span class="label">Capacity</span><span class="value">6,000 LB</span></div>
+            <div class="spec-row"><span class="label">Tires</span><span class="value">Pneumatic</span></div>
+            <div class="spec-row"><span class="label">Engine</span><span class="value">Kubota</span></div>
+          </div>
+          <div class="equip-card-actions">
+            <a href="https://www.liugongna.com/assets/liugong/images/Models/material-handling/26-specs-clg2030g.pdf" target="_blank" class="spec-link">VIEW SPEC SHEET</a>
+            <a href="mailto:sales@texlaequipment.com?subject=Quote Request: CLG2030G-LP" class="btn-gold-sm">REQUEST QUOTE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="equip-card" data-brand="liugong" data-type="diesel">
+        <div class="equip-card-img" style="background: linear-gradient(135deg, #25201a, #18140f);">
+          <img src="img/products/card-forklift-clg2030h-3-v2.jpg" alt="CLG2030H" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="equip-card-body">
+          <span class="fuel-badge diesel">DIESEL</span>
+          <p class="card-brand">LIUGONG</p>
+          <h3 class="model-name">CLG2030H</h3>
+          <div class="specs">
+            <div class="spec-row"><span class="label">Capacity</span><span class="value">6,000 LB</span></div>
+            <div class="spec-row"><span class="label">Tires</span><span class="value">Pneumatic</span></div>
+            <div class="spec-row"><span class="label">Engine</span><span class="value">Kubota</span></div>
+          </div>
+          <div class="equip-card-actions">
+            <a href="https://www.liugongna.com/assets/liugong/images/Models/material-handling/26-specs-clg2030h.pdf" target="_blank" class="spec-link">VIEW SPEC SHEET</a>
+            <a href="mailto:sales@texlaequipment.com?subject=Quote Request: CLG2030H" class="btn-gold-sm">REQUEST QUOTE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="equip-card" data-brand="liugong" data-type="diesel">
+        <div class="equip-card-img" style="background: linear-gradient(135deg, #1a2520, #0f1815);">
+          <img src="img/products/card-forklift-clg2035g-3-v2.jpg" alt="CLG2035G-LP" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="equip-card-body">
+          <span class="fuel-badge lp">LP</span>
+          <p class="card-brand">LIUGONG</p>
+          <h3 class="model-name">CLG2035G-LP</h3>
+          <div class="specs">
+            <div class="spec-row"><span class="label">Capacity</span><span class="value">7,000 LB</span></div>
+            <div class="spec-row"><span class="label">Tires</span><span class="value">Pneumatic</span></div>
+            <div class="spec-row"><span class="label">Engine</span><span class="value">Kubota</span></div>
+          </div>
+          <div class="equip-card-actions">
+            <a href="https://www.liugongna.com/assets/liugong/images/Models/material-handling/clg2035g-20250219.pdf" target="_blank" class="spec-link">VIEW SPEC SHEET</a>
+            <a href="mailto:sales@texlaequipment.com?subject=Quote Request: CLG2035G-LP" class="btn-gold-sm">REQUEST QUOTE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="equip-card" data-brand="liugong" data-type="diesel">
+        <div class="equip-card-img" style="background: linear-gradient(135deg, #251a1a, #180f0f);">
+          <img src="img/products/card-forklift-clg2035h-3-v2.jpg" alt="CLG2035H" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="equip-card-body">
+          <span class="fuel-badge diesel">DIESEL</span>
+          <p class="card-brand">LIUGONG</p>
+          <h3 class="model-name">CLG2035H</h3>
+          <div class="specs">
+            <div class="spec-row"><span class="label">Capacity</span><span class="value">7,000 LB</span></div>
+            <div class="spec-row"><span class="label">Tires</span><span class="value">Pneumatic</span></div>
+            <div class="spec-row"><span class="label">Engine</span><span class="value">Kubota</span></div>
+          </div>
+          <div class="equip-card-actions">
+            <a href="https://www.liugongna.com/assets/liugong/images/Models/material-handling/26-specs-clg2035h.pdf" target="_blank" class="spec-link">VIEW SPEC SHEET</a>
+            <a href="mailto:sales@texlaequipment.com?subject=Quote Request: CLG2035H" class="btn-gold-sm">REQUEST QUOTE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="equip-card" data-brand="liugong" data-type="diesel">
+        <div class="equip-card-img" style="background: linear-gradient(135deg, #1a1a25, #0f0f18);">
+          <img src="img/products/card-forklift-clg2040h-l-v2.jpg" alt="CLG2040G-LP" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="equip-card-body">
+          <span class="fuel-badge lp">LP</span>
+          <p class="card-brand">LIUGONG</p>
+          <h3 class="model-name">CLG2040G-LP</h3>
+          <div class="specs">
+            <div class="spec-row"><span class="label">Capacity</span><span class="value">8,000 LB</span></div>
+            <div class="spec-row"><span class="label">Tires</span><span class="value">Pneumatic</span></div>
+            <div class="spec-row"><span class="label">Engine</span><span class="value">Kubota</span></div>
+          </div>
+          <div class="equip-card-actions">
+            <a href="https://www.liugongna.com/assets/liugong/images/Models/Forklifts/5-24-spec-sheet-clg-2040h.pdf" target="_blank" class="spec-link">VIEW SPEC SHEET</a>
+            <a href="mailto:sales@texlaequipment.com?subject=Quote Request: CLG2040G-LP" class="btn-gold-sm">REQUEST QUOTE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="equip-card" data-brand="liugong" data-type="diesel">
+        <div class="equip-card-img" style="background: linear-gradient(135deg, #1a2535, #0f1822);">
+          <img src="img/products/CLG2040H_Stock.png" alt="CLG2040H" style="width: 100%; height: 100%; object-fit: contain; background: white; transform: scale(1.3);">
+        </div>
+        <div class="equip-card-body">
+          <span class="fuel-badge diesel">DIESEL</span>
+          <p class="card-brand">LIUGONG</p>
+          <h3 class="model-name">CLG2040H</h3>
+          <div class="specs">
+            <div class="spec-row"><span class="label">Capacity</span><span class="value">8,000 LB</span></div>
+            <div class="spec-row"><span class="label">Tires</span><span class="value">Pneumatic</span></div>
+            <div class="spec-row"><span class="label">Engine</span><span class="value">Cummins</span></div>
+          </div>
+          <div class="equip-card-actions">
+            <a href="https://www.liugongna.com/assets/liugong/images/Models/Forklifts/5-24-spec-sheet-clg-2040h.pdf" target="_blank" class="spec-link">VIEW SPEC SHEET</a>
+            <a href="mailto:sales@texlaequipment.com?subject=Quote Request: CLG2040H" class="btn-gold-sm">REQUEST QUOTE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="equip-card" data-brand="liugong" data-type="diesel">
+        <div class="equip-card-img" style="background: linear-gradient(135deg, #25201a, #18140f);">
+          <img src="img/products/CLG2050G_Stock.png" alt="CLG2050G-LP" style="width: 100%; height: 100%; object-fit: contain; background: white;">
+        </div>
+        <div class="equip-card-body">
+          <span class="fuel-badge lp">LP</span>
+          <p class="card-brand">LIUGONG</p>
+          <h3 class="model-name">CLG2050G-LP</h3>
+          <div class="specs">
+            <div class="spec-row"><span class="label">Capacity</span><span class="value">10,000 LB</span></div>
+            <div class="spec-row"><span class="label">Tires</span><span class="value">Pneumatic</span></div>
+            <div class="spec-row"><span class="label">Engine</span><span class="value">Kubota</span></div>
+          </div>
+          <div class="equip-card-actions">
+            <a href="https://www.liugongna.com/assets/liugong/images/Models/material-handling/clg2050h-Llight-20250219.pdf" target="_blank" class="spec-link">VIEW SPEC SHEET</a>
+            <a href="mailto:sales@texlaequipment.com?subject=Quote Request: CLG2050G-LP" class="btn-gold-sm">REQUEST QUOTE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="equip-card" data-brand="liugong" data-type="diesel">
+        <div class="equip-card-img" style="background: linear-gradient(135deg, #1a2520, #0f1815);">
+          <img src="img/products/card-forklift-clg2050h-l-v2.jpg" alt="CLG2050H" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="equip-card-body">
+          <span class="fuel-badge diesel">DIESEL</span>
+          <p class="card-brand">LIUGONG</p>
+          <h3 class="model-name">CLG2050H</h3>
+          <div class="specs">
+            <div class="spec-row"><span class="label">Capacity</span><span class="value">10,000 LB</span></div>
+            <div class="spec-row"><span class="label">Tires</span><span class="value">Pneumatic</span></div>
+            <div class="spec-row"><span class="label">Engine</span><span class="value">Cummins</span></div>
+          </div>
+          <div class="equip-card-actions">
+            <a href="https://www.liugongna.com/assets/liugong/images/Models/Forklifts/5-24-spec-sheet-2050h.pdf" target="_blank" class="spec-link">VIEW SPEC SHEET</a>
+            <a href="mailto:sales@texlaequipment.com?subject=Quote Request: CLG2050H" class="btn-gold-sm">REQUEST QUOTE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="equip-card" data-brand="liugong" data-type="diesel">
+        <div class="equip-card-img" style="background: linear-gradient(135deg, #251a1a, #180f0f);">
+          <img src="img/products/CLG2070H_Stock.png" alt="CLG2070H" style="width: 100%; height: 100%; object-fit: contain; background: white; transform: scale(1.15);">
+        </div>
+        <div class="equip-card-body">
+          <span class="fuel-badge diesel">DIESEL</span>
+          <p class="card-brand">LIUGONG</p>
+          <h3 class="model-name">CLG2070H</h3>
+          <div class="specs">
+            <div class="spec-row"><span class="label">Capacity</span><span class="value">15,500 LB</span></div>
+            <div class="spec-row"><span class="label">Tires</span><span class="value">Pneumatic</span></div>
+            <div class="spec-row"><span class="label">Engine</span><span class="value">Cummins</span></div>
+          </div>
+          <div class="equip-card-actions">
+            <a href="https://www.liugongna.com/assets/liugong/images/Models/material-handling/26-specs-clg2070h.pdf" target="_blank" class="spec-link">VIEW SPEC SHEET</a>
+            <a href="mailto:sales@texlaequipment.com?subject=Quote Request: CLG2070H" class="btn-gold-sm">REQUEST QUOTE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="equip-card" data-brand="liugong" data-type="diesel">
+        <div class="equip-card-img" style="background: linear-gradient(135deg, #1a1a25, #0f0f18);">
+          <img src="img/products/card-forklift-clg2080h-v2.jpg" alt="CLG2080H" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="equip-card-body">
+          <span class="fuel-badge diesel">DIESEL</span>
+          <p class="card-brand">LIUGONG</p>
+          <h3 class="model-name">CLG2080H</h3>
+          <div class="specs">
+            <div class="spec-row"><span class="label">Capacity</span><span class="value">17,500 LB</span></div>
+            <div class="spec-row"><span class="label">Tires</span><span class="value">Pneumatic</span></div>
+            <div class="spec-row"><span class="label">Engine</span><span class="value">Cummins</span></div>
+          </div>
+          <div class="equip-card-actions">
+            <a href="https://www.liugongna.com/assets/liugong/images/Models/Forklifts/Material-Handling-Range-Brochure-Oct142022-small.pdf" target="_blank" class="spec-link">VIEW SPEC SHEET</a>
+            <a href="mailto:sales@texlaequipment.com?subject=Quote Request: CLG2080H" class="btn-gold-sm">REQUEST QUOTE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="equip-card" data-brand="liugong" data-type="diesel">
+        <div class="equip-card-img" style="background: linear-gradient(135deg, #1a2535, #0f1822);">
+          <img src="img/products/CLG2100H_Stock.png" alt="CLG2100H" style="width: 100%; height: 100%; object-fit: contain; background: white; transform: scale(1.15);">
+        </div>
+        <div class="equip-card-body">
+          <span class="fuel-badge diesel">DIESEL</span>
+          <p class="card-brand">LIUGONG</p>
+          <h3 class="model-name">CLG2100H</h3>
+          <div class="specs">
+            <div class="spec-row"><span class="label">Capacity</span><span class="value">22,000 LB</span></div>
+            <div class="spec-row"><span class="label">Tires</span><span class="value">Pneumatic</span></div>
+            <div class="spec-row"><span class="label">Engine</span><span class="value">Cummins</span></div>
+          </div>
+          <div class="equip-card-actions">
+            <a href="https://www.liugongna.com/assets/liugong/images/Models/material-handling/26-specs-clg2100h.pdf" target="_blank" class="spec-link">VIEW SPEC SHEET</a>
+            <a href="mailto:sales@texlaequipment.com?subject=Quote Request: CLG2100H" class="btn-gold-sm">REQUEST QUOTE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="equip-card" data-brand="liugong" data-type="diesel">
+        <div class="equip-card-img" style="background: linear-gradient(135deg, #25201a, #18140f);">
+          <img src="img/products/forklift-clg2160h-v2.jpg" alt="CLG2160H" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="equip-card-body">
+          <span class="fuel-badge diesel">DIESEL</span>
+          <p class="card-brand">LIUGONG</p>
+          <h3 class="model-name">CLG2160H</h3>
+          <div class="specs">
+            <div class="spec-row"><span class="label">Capacity</span><span class="value">36,000 LB</span></div>
+            <div class="spec-row"><span class="label">Tires</span><span class="value">Pneumatic</span></div>
+            <div class="spec-row"><span class="label">Engine</span><span class="value">Cummins B6.7</span></div>
+          </div>
+          <div class="equip-card-actions">
+            <a href="https://www.liugongna.com/assets/liugong/images/Models/material-handling/26-specs-clg2160h.pdf" target="_blank" class="spec-link">VIEW SPEC SHEET</a>
+            <a href="mailto:sales@texlaequipment.com?subject=Quote Request: CLG2160H" class="btn-gold-sm">REQUEST QUOTE</a>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ELECTRIC FORKLIFTS -->
+      <div class="equip-card" data-brand="liugong" data-type="electric">
+        <div class="equip-card-img" style="background: linear-gradient(135deg, #1a2520, #0f1815);">
+          <img src="img/products/specsheet-clg2015l-c-10-18-23.jpg" alt="CLG2015-T" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="equip-card-body">
+          <span class="fuel-badge electric">ELECTRIC</span>
+          <p class="card-brand">LIUGONG</p>
+          <h3 class="model-name">CLG2015-T</h3>
+          <div class="specs">
+            <div class="spec-row"><span class="label">Capacity</span><span class="value">3,000 LB</span></div>
+            <div class="spec-row"><span class="label">Tires</span><span class="value">Pneumatic</span></div>
+            <div class="spec-row"><span class="label">Power</span><span class="value">Lithium Ion</span></div>
+          </div>
+          <div class="equip-card-actions">
+            <a href="https://www.liugongna.com/assets/liugong/images/Models/Forklifts/Material-Handling-Range-Brochure-Oct142022-small.pdf" target="_blank" class="spec-link">VIEW SPEC SHEET</a>
+            <a href="mailto:sales@texlaequipment.com?subject=Quote Request: CLG2015-T" class="btn-gold-sm">REQUEST QUOTE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="equip-card" data-brand="liugong" data-type="electric">
+        <div class="equip-card-img" style="background: linear-gradient(135deg, #1a2535, #0f1822);">
+          <img src="img/products/CLGA18-T_Stock.png" alt="CLGA18-T" style="width: 100%; height: 100%; object-fit: contain; background: white;">
+        </div>
+        <div class="equip-card-body">
+          <span class="fuel-badge electric">ELECTRIC</span>
+          <p class="card-brand">LIUGONG</p>
+          <h3 class="model-name">CLGA18-T</h3>
+          <div class="specs">
+            <div class="spec-row"><span class="label">Capacity</span><span class="value">3,500 LB</span></div>
+            <div class="spec-row"><span class="label">Tires</span><span class="value">Cushion</span></div>
+            <div class="spec-row"><span class="label">Power</span><span class="value">Lithium Ion</span></div>
+          </div>
+          <div class="equip-card-actions">
+            <a href="https://www.liugongna.com/assets/liugong/images/Models/Forklifts/Material-Handling-Range-Brochure-Oct142022-small.pdf" target="_blank" class="spec-link">VIEW SPEC SHEET</a>
+            <a href="mailto:sales@texlaequipment.com?subject=Quote Request: CLGA18-T" class="btn-gold-sm">REQUEST QUOTE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="equip-card" data-brand="liugong" data-type="electric">
+        <div class="equip-card-img" style="background: linear-gradient(135deg, #25201a, #18140f);">
+          <img src="img/products/card-forklift-clg2025a-sc-v2.jpg" alt="CLG2025A-SC" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="equip-card-body">
+          <span class="fuel-badge electric">ELECTRIC</span>
+          <p class="card-brand">LIUGONG</p>
+          <h3 class="model-name">CLG2025A-SC</h3>
+          <div class="specs">
+            <div class="spec-row"><span class="label">Capacity</span><span class="value">5,000 LB</span></div>
+            <div class="spec-row"><span class="label">Tires</span><span class="value">Cushion</span></div>
+            <div class="spec-row"><span class="label">Power</span><span class="value">Lithium Ion</span></div>
+          </div>
+          <div class="equip-card-actions">
+            <a href="https://www.liugongna.com/assets/liugong/images/Models/Forklifts/5-24-spec-sheet-2025a-sc.pdf" target="_blank" class="spec-link">VIEW SPEC SHEET</a>
+            <a href="mailto:sales@texlaequipment.com?subject=Quote Request: CLG2025A-SC" class="btn-gold-sm">REQUEST QUOTE</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOBLELIFT -->
+      <div class="equip-card" data-type="electric" data-brand="noblelift">
+        <div class="equip-card-img" style="background: #fff;">
+          <img src="img/products/noblelift/alpha-50-60-70-li.jpg" alt="Noblelift FE4P50A-189" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 12px;">
+        </div>
+        <div class="equip-card-body">
+          <span class="fuel-badge electric">LITHIUM</span> <span class="stock-badge">IN STOCK</span>
+          <p class="card-brand">NOBLELIFT</p>
+          <h3 class="model-name">FE4P50A-189</h3>
+          <div class="specs">
+            <div class="spec-row"><span class="label">Stock #</span><span class="value">10158</span></div>
+            <div class="spec-row"><span class="label">Capacity</span><span class="value">5,000 LB</span></div>
+            <div class="spec-row"><span class="label">Mast</span><span class="value">189&quot; 3-stage full free view</span></div>
+            <div class="spec-row"><span class="label">Tires</span><span class="value">Solid pneumatic</span></div>
+            <div class="spec-row"><span class="label">Power</span><span class="value">80V / 280Ah Lithium-Iron (LFP)</span></div>
+          </div>
+          <div class="equip-card-actions">
+            <a href="https://cdn.hibuwebsites.com/16e5049557b64f3284d2e5720f46eb41/files/uploaded/ALPHA-Lithium-LPG-Forklift-Series-Brochure-2026-v3.pdf" target="_blank" class="spec-link">VIEW SPEC SHEET</a>
+            <a href="mailto:sales@texlaequipment.com?subject=Inquiry: Stock 10158 - Noblelift FE4P50A-189" class="btn-gold-sm">REQUEST QUOTE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="equip-card" data-type="diesel" data-brand="noblelift">
+        <div class="equip-card-img" style="background: #fff;">
+          <img src="img/products/noblelift/alpha-50-60-70-lpg.jpg" alt="Noblelift FL4P60A-189" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 12px;">
+        </div>
+        <div class="equip-card-body">
+          <span class="fuel-badge lp">LP</span> <span class="stock-badge">IN STOCK</span>
+          <p class="card-brand">NOBLELIFT</p>
+          <h3 class="model-name">FL4P60A-189</h3>
+          <div class="specs">
+            <div class="spec-row"><span class="label">Stock #</span><span class="value">10195</span></div>
+            <div class="spec-row"><span class="label">Capacity</span><span class="value">6,000 LB</span></div>
+            <div class="spec-row"><span class="label">Mast</span><span class="value">189&quot; triple</span></div>
+            <div class="spec-row"><span class="label">Tires</span><span class="value">Solid pneumatic</span></div>
+            <div class="spec-row"><span class="label">Power</span><span class="value">Kubota WG2503 LPG</span></div>
+          </div>
+          <div class="equip-card-actions">
+            <a href="https://cdn.hibuwebsites.com/16e5049557b64f3284d2e5720f46eb41/files/uploaded/ALPHA-Lithium-LPG-Forklift-Series-Brochure-2026-v3.pdf" target="_blank" class="spec-link">VIEW SPEC SHEET</a>
+            <a href="mailto:sales@texlaequipment.com?subject=Inquiry: Stock 10195 - Noblelift FL4P60A-189" class="btn-gold-sm">REQUEST QUOTE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="equip-card" data-type="diesel" data-brand="noblelift">
+        <div class="equip-card-img" style="background: #fff;">
+          <img src="img/products/noblelift/alpha-50-60-70-lpg.jpg" alt="Noblelift FL4P60A-189" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 12px;">
+        </div>
+        <div class="equip-card-body">
+          <span class="fuel-badge lp">LP</span> <span class="stock-badge">IN STOCK</span>
+          <p class="card-brand">NOBLELIFT</p>
+          <h3 class="model-name">FL4P60A-189</h3>
+          <div class="specs">
+            <div class="spec-row"><span class="label">Stock #</span><span class="value">10200</span></div>
+            <div class="spec-row"><span class="label">Capacity</span><span class="value">6,000 LB</span></div>
+            <div class="spec-row"><span class="label">Mast</span><span class="value">189&quot; triple</span></div>
+            <div class="spec-row"><span class="label">Tires</span><span class="value">Solid pneumatic</span></div>
+            <div class="spec-row"><span class="label">Power</span><span class="value">Kubota WG2503 LPG</span></div>
+          </div>
+          <div class="equip-card-actions">
+            <a href="https://cdn.hibuwebsites.com/16e5049557b64f3284d2e5720f46eb41/files/uploaded/ALPHA-Lithium-LPG-Forklift-Series-Brochure-2026-v3.pdf" target="_blank" class="spec-link">VIEW SPEC SHEET</a>
+            <a href="mailto:sales@texlaequipment.com?subject=Inquiry: Stock 10200 - Noblelift FL4P60A-189" class="btn-gold-sm">REQUEST QUOTE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="equip-card" data-type="diesel" data-brand="noblelift">
+        <div class="equip-card-img" style="background: #fff;">
+          <img src="img/products/noblelift/alpha-50-60-70-lpg.jpg" alt="Noblelift FL4P60A-189" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 12px;">
+        </div>
+        <div class="equip-card-body">
+          <span class="fuel-badge lp">LP</span> <span class="stock-badge">IN STOCK</span>
+          <p class="card-brand">NOBLELIFT</p>
+          <h3 class="model-name">FL4P60A-189</h3>
+          <div class="specs">
+            <div class="spec-row"><span class="label">Stock #</span><span class="value">10483</span></div>
+            <div class="spec-row"><span class="label">Capacity</span><span class="value">6,000 LB</span></div>
+            <div class="spec-row"><span class="label">Mast</span><span class="value">189&quot; triple</span></div>
+            <div class="spec-row"><span class="label">Tires</span><span class="value">Solid pneumatic</span></div>
+            <div class="spec-row"><span class="label">Power</span><span class="value">Kubota WG2503 LPG</span></div>
+          </div>
+          <div class="equip-card-actions">
+            <a href="https://cdn.hibuwebsites.com/16e5049557b64f3284d2e5720f46eb41/files/uploaded/ALPHA-Lithium-LPG-Forklift-Series-Brochure-2026-v3.pdf" target="_blank" class="spec-link">VIEW SPEC SHEET</a>
+            <a href="mailto:sales@texlaequipment.com?subject=Inquiry: Stock 10483 - Noblelift FL4P60A-189" class="btn-gold-sm">REQUEST QUOTE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="equip-card" data-type="diesel" data-brand="noblelift">
+        <div class="equip-card-img" style="background: #fff;">
+          <img src="img/products/noblelift/alpha-50-60-70-lpg.jpg" alt="Noblelift FL4P60A-189" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 12px;">
+        </div>
+        <div class="equip-card-body">
+          <span class="fuel-badge lp">LP</span> <span class="stock-badge">IN STOCK</span>
+          <p class="card-brand">NOBLELIFT</p>
+          <h3 class="model-name">FL4P60A-189</h3>
+          <div class="specs">
+            <div class="spec-row"><span class="label">Stock #</span><span class="value">10486</span></div>
+            <div class="spec-row"><span class="label">Capacity</span><span class="value">6,000 LB</span></div>
+            <div class="spec-row"><span class="label">Mast</span><span class="value">189&quot; triple</span></div>
+            <div class="spec-row"><span class="label">Tires</span><span class="value">Solid pneumatic</span></div>
+            <div class="spec-row"><span class="label">Power</span><span class="value">Kubota WG2503 LPG</span></div>
+          </div>
+          <div class="equip-card-actions">
+            <a href="https://cdn.hibuwebsites.com/16e5049557b64f3284d2e5720f46eb41/files/uploaded/ALPHA-Lithium-LPG-Forklift-Series-Brochure-2026-v3.pdf" target="_blank" class="spec-link">VIEW SPEC SHEET</a>
+            <a href="mailto:sales@texlaequipment.com?subject=Inquiry: Stock 10486 - Noblelift FL4P60A-189" class="btn-gold-sm">REQUEST QUOTE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="equip-card" data-type="diesel" data-brand="noblelift">
+        <div class="equip-card-img" style="background: #fff;">
+          <img src="img/products/noblelift/fd4p50-60-70n.jpg" alt="Noblelift FD4P50N-189" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 12px;">
+        </div>
+        <div class="equip-card-body">
+          <span class="fuel-badge diesel">DIESEL</span> <span class="stock-badge">IN STOCK</span>
+          <p class="card-brand">NOBLELIFT</p>
+          <h3 class="model-name">FD4P50N-189</h3>
+          <div class="specs">
+            <div class="spec-row"><span class="label">Stock #</span><span class="value">10198</span></div>
+            <div class="spec-row"><span class="label">Capacity</span><span class="value">5,000 LB</span></div>
+            <div class="spec-row"><span class="label">Mast</span><span class="value">189&quot;</span></div>
+            <div class="spec-row"><span class="label">Tires</span><span class="value">Solid pneumatic</span></div>
+            <div class="spec-row"><span class="label">Power</span><span class="value">LS Mtron diesel, 56 hp</span></div>
+          </div>
+          <div class="equip-card-actions">
+            <a href="https://cdn.hibuwebsites.com/16e5049557b64f3284d2e5720f46eb41/files/uploaded/FD4P50-70N-Diesel-Forklift-Series-Brochure-2025.pdf" target="_blank" class="spec-link">VIEW SPEC SHEET</a>
+            <a href="mailto:sales@texlaequipment.com?subject=Inquiry: Stock 10198 - Noblelift FD4P50N-189" class="btn-gold-sm">REQUEST QUOTE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="equip-card" data-type="diesel" data-brand="noblelift">
+        <div class="equip-card-img" style="background: #fff;">
+          <img src="img/products/noblelift/fl4c50-65.png" alt="Noblelift FL4C65-240" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 12px;">
+        </div>
+        <div class="equip-card-body">
+          <span class="fuel-badge lp">LP</span> <span class="stock-badge">IN STOCK</span>
+          <p class="card-brand">NOBLELIFT</p>
+          <h3 class="model-name">FL4C65-240</h3>
+          <div class="specs">
+            <div class="spec-row"><span class="label">Stock #</span><span class="value">10222</span></div>
+            <div class="spec-row"><span class="label">Capacity</span><span class="value">6,500 LB</span></div>
+            <div class="spec-row"><span class="label">Mast</span><span class="value">240&quot; 4-stage full free view</span></div>
+            <div class="spec-row"><span class="label">Tires</span><span class="value">Cushion</span></div>
+            <div class="spec-row"><span class="label">Power</span><span class="value">Hyundai 2.4L LPG</span></div>
+          </div>
+          <div class="equip-card-actions">
+            <a href="https://cdn.hibuwebsites.com/16e5049557b64f3284d2e5720f46eb41/files/uploaded/FL4C50-65-Dual-Fuel-Forklift-Series-Brochure-2024-v4.pdf" target="_blank" class="spec-link">VIEW SPEC SHEET</a>
+            <a href="mailto:sales@texlaequipment.com?subject=Inquiry: Stock 10222 - Noblelift FL4C65-240" class="btn-gold-sm">REQUEST QUOTE</a>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section class="brand-intro">
+  <div class="container">
+    <div class="brand-intro-grid">
+      <a href="inventory.html" class="brand-intro-card">
+        <h3>LIUGONG</h3>
+        <p>Heavy-duty diesel, LP, and electric forklifts from 3,000 to 36,000 lbs, backed by a 3-year / 6,000-hour standard warranty.</p>
+        <span>VIEW LIUGONG LINEUP &rarr;</span>
+      </a>
+      <a href="noblelift-forklifts.html" class="brand-intro-card">
+        <h3>NOBLELIFT</h3>
+        <p>LP, diesel, and lithium-ion Noblelift forklifts in stock now, plus lithium scissor lifts.</p>
+        <span>VIEW NOBLELIFT IN STOCK &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+    <h2>NEED HELP CHOOSING THE RIGHT FORKLIFT?</h2>
+    <p class="cta-sub">Our equipment specialists are ready to help you find the perfect match.</p>
+    <div class="cta-phones">
+      <a href="tel:4097841200" class="cta-phone-btn"><i class="fa-solid fa-phone"></i> (409) 784-1200</a>
+      <a href="tel:9363121200" class="cta-phone-btn"><i class="fa-solid fa-phone"></i> (936) 312-1200</a>
+    </div>
+    <a href="mailto:sales@texlaequipment.com" class="btn-white">CONTACT TEXLA</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <img src="img/logo_primary.png" alt="Texla Equipment" style="max-height: 45px; filter: brightness(0) invert(1);">
+      </div>
+      <nav class="footer-nav">
+        <a href="equipment.html">Equipment</a>
+        <a href="rentals.html">Rentals</a>
+        <a href="service.html">Service</a>
+        <a href="parts.html">Parts</a>
+        <a href="about.html">About</a>
+      </nav>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/texlaequipment" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/texlaequipment/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2024 Texla Equipment Solutions. All Rights Reserved.</span>
+      <div class="footer-legal">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMobile() {
+  const menu = document.getElementById('mobileMenu');
+  const icon = document.getElementById('menuIcon');
+  menu.classList.toggle('open');
+  icon.className = menu.classList.contains('open') ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+}
+
+function filterEquip(type, btn) {
+  const group = btn.closest('.filter-tabs');
+  group.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  group.dataset.value = type;
+  const brand = (document.querySelector('.brand-tabs') || {dataset: {}}).dataset.value || 'all';
+  const fuel = (document.querySelector('.fuel-tabs') || {dataset: {}}).dataset.value || 'all';
+  document.querySelectorAll('.equip-card').forEach(card => {
+    const ok = (brand === 'all' || card.dataset.brand === brand) && (fuel === 'all' || card.dataset.type === fuel);
+    card.style.display = ok ? '' : 'none';
+  });
+}
+
+window.addEventListener('scroll', () => {
+  const header = document.querySelector('.header');
+  header.style.boxShadow = window.scrollY > 100 ? '0 4px 20px rgba(0,0,0,0.3)' : 'none';
+});
+</script>
+</body>
+</html>

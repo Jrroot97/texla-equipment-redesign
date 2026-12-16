@@ -5,7 +5,7 @@
 <link rel="icon" href="favicon.ico" type="image/x-icon">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>New Equipment | Texla Equipment Solutions</title>
+<title>New LiuGong Forklifts | Texla Equipment Solutions</title>
 <meta name="description" content="Browse new LiuGong forklifts - diesel, LP, and electric models. Authorized dealer serving Southeast Texas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -556,7 +556,26 @@ button { cursor: pointer; font-family: inherit; border: none; }
   font-size: 7.5px;
   letter-spacing: 3.5px;
 }
+
+/* ===== NAV LAYERING + HOVER BRIDGE ===== */
+.header { z-index: 2000; }
+.dropdown { z-index: 2001; transition: opacity 0.2s, transform 0.2s; }
+.dropdown::before { content: ''; position: absolute; top: -10px; left: 0; width: 100%; height: 10px; }
+.sub-dropdown { z-index: 2002; transition: opacity 0.2s, transform 0.2s; }
+.sub-dropdown::before { content: ''; position: absolute; top: 0; left: -14px; width: 14px; height: 100%; }
+.nav-item:hover .dropdown, .sub-group:hover .sub-dropdown { pointer-events: auto; }
+/* ===== 3RD-LEVEL FLYOUT (New Forklifts > brand) ===== */
+.sub-dropdown .fly-group { position: relative; }
+.sub-dropdown .fly-group > a::after { content: '\203A'; float: right; opacity: 0.5; }
+.sub-dropdown .fly-out {
+  position: absolute; left: 100%; top: -9px; background: var(--dark); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px; min-width: 200px; padding: 8px 0; opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateX(8px); transition: opacity 0.2s, transform 0.2s; box-shadow: 0 12px 40px rgba(0,0,0,0.4); z-index: 2003;
+}
+.sub-dropdown .fly-out::before { content: ''; position: absolute; top: 0; left: -14px; width: 14px; height: 100%; }
+.sub-dropdown .fly-group:hover .fly-out { opacity: 1; visibility: visible; transform: translateX(0); pointer-events: auto; }
 </style>
+<script src="js/analytics.js" defer></script>
 </head>
 <body>
 
@@ -571,18 +590,28 @@ button { cursor: pointer; font-family: inherit; border: none; }
         <a href="equipment.html">Equipment <i class="fa-solid fa-chevron-down"></i></a>
         <div class="dropdown">
           <div class="sub-group">
-            <a href="inventory.html">Forklifts</a>
+            <a href="new-forklifts.html">Forklifts</a>
             <div class="sub-dropdown">
-              <a href="inventory.html">New Forklifts</a>
+              <div class="fly-group">
+                <a href="new-forklifts.html">New Forklifts</a>
+                <div class="fly-out">
+                  <a href="new-forklifts.html">All New Forklifts</a>
+                  <a href="inventory.html">LiuGong</a>
+                  <a href="noblelift-forklifts.html">Noblelift</a>
+                </div>
+              </div>
               <a href="used.html">Used Forklifts</a>
             </div>
           </div>
           <div class="sub-group">
             <a href="golf-carts.html">Golf Carts</a>
             <div class="sub-dropdown">
-              <a href="golf-carts.html">Icon Golf Carts (Lufkin)</a>
+              <a href="golf-carts.html">All Golf Carts</a>
+              <a href="icon-golf-carts.html">Icon Golf Carts (Lufkin)</a>
+              <a href="ezgo-golf-carts.html">E-Z-GO Golf Carts (Lufkin)</a>
             </div>
           </div>
+          <a href="scissor-lifts.html">Scissor Lifts</a>
         </div>
       </div>
       <div class="nav-item">
@@ -609,7 +638,7 @@ button { cursor: pointer; font-family: inherit; border: none; }
 
 <!-- Mobile Menu -->
 <div class="mobile-menu" id="mobileMenu">
-  <a href="inventory.html">New Equipment</a>
+  <a href="new-forklifts.html">New Equipment</a>
   <a href="used.html">Used Equipment</a>
   <a href="rentals.html">Rentals</a>
   <a href="service.html">Service</a>
@@ -624,16 +653,16 @@ button { cursor: pointer; font-family: inherit; border: none; }
 <!-- HERO -->
 <section class="hero">
   <div class="hero-inner">
-    <h1>NEW EQUIPMENT</h1>
+    <h1>LIUGONG FORKLIFTS</h1>
     <p class="subtitle">Authorized LiuGong Dealer &mdash; Sales &amp; Support Across Southeast Texas</p>
   </div>
 </section>
 
 <!-- FILTER TABS -->
-<div class="filter-tabs">
-  <button class="filter-tab active" onclick="filterEquip('all')">All</button>
-  <button class="filter-tab" onclick="filterEquip('diesel')">Diesel / LP</button>
-  <button class="filter-tab" onclick="filterEquip('electric')">Electric</button>
+<div class="filter-tabs fuel-tabs" data-value="all">
+  <button class="filter-tab active" onclick="filterEquip('all', this)">All Fuel Types</button>
+  <button class="filter-tab" onclick="filterEquip('diesel', this)">Diesel / LP</button>
+  <button class="filter-tab" onclick="filterEquip('electric', this)">Electric</button>
 </div>
 
 <!-- EQUIPMENT GRID -->
@@ -1100,15 +1129,16 @@ function toggleMobile() {
   icon.className = menu.classList.contains('open') ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
 }
 
-function filterEquip(type) {
-  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
-  event.target.classList.add('active');
+function filterEquip(type, btn) {
+  const group = btn.closest('.filter-tabs');
+  group.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  group.dataset.value = type;
+  const brand = (document.querySelector('.brand-tabs') || {dataset: {}}).dataset.value || 'all';
+  const fuel = (document.querySelector('.fuel-tabs') || {dataset: {}}).dataset.value || 'all';
   document.querySelectorAll('.equip-card').forEach(card => {
-    if (type === 'all') {
-      card.style.display = '';
-    } else {
-      card.style.display = card.dataset.type === type ? '' : 'none';
-    }
+    const ok = (brand === 'all' || card.dataset.brand === brand) && (fuel === 'all' || card.dataset.type === fuel);
+    card.style.display = ok ? '' : 'none';
   });
 }
 
