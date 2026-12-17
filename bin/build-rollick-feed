@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""
+Build the E-Z-GO inventory feed that Rollick reads for the Textron/E-Z-GO
+Inventory Program (their sample format: a JSON array, one object per unit).
+
+  bin/build-rollick-feed          write inventory-data/rollick.json
+  bin/build-rollick-feed --check  print the feed, write nothing
+
+The feed is generated from the unit cards on ezgo-golf-carts.html, so the
+website page stays the single place to add, sell or reprice a cart. Run this
+after every change to that page, then deploy; Rollick polls the URL:
+
+  https://texlaequipment.com/inventory-data/rollick.json
+
+Serial numbers are deliberately left out (the site shows stock numbers only).
+To send them, fill SERIALS below - Josh's call, not a default.
+"""
+
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+SITE = Path(__file__).resolve().parent.parent
+PAGE = SITE / "ezgo-golf-carts.html"
+OUT = SITE / "inventory-data" / "rollick.json"
+BASE_URL = "https://texlaequipment.com/"
+LOCATION = "Lufkin"    # all E-Z-GO stock is at the Lufkin branch (Josh, 2026-12-17)
+SERIALS = {}           # e.g. {"10488": "EZGSJBCAVT3668310"} - only if Josh approves
+
+
+def text(fragment):
+    """Strip tags and entities from an HTML fragment."""
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", fragment)).split())
+
+
+def jpeg_copy(src):
+    """Rollick takes JPEG only. The site shows .webp, so keep a .jpg beside each
+    one (made here if missing or older) and put that in the feed."""
+    path = SITE / src
+    if path.suffix.lower() in (".jpg", ".jpeg"):
+        return src
+    jpg = path.with_suffix(".jpg")
+    if not jpg.exists() or jpg.stat().st_mtime < path.stat().st_mtime:
+        from PIL import Image  # only needed when a new photo appears
+        im = Image.open(path)
+        if im.mode in ("RGBA", "LA", "P"):
+            im = im.convert("RGBA")
+            flat = Image.new("RGB", im.size, "white")
+            flat.paste(im, mask=im.split()[3])
+            im = flat
+        im.convert("RGB").save(jpg, quality=88, optimize=True)
+    return str(jpg.relative_to(SITE))
+
+
+def units(page):
+    cards = re.split(r'<div class="lineup-card" data-power=', page)[1:]
+    for card in cards:
+        specs = {text(k): text(v) for k, v in re.findall(
+            r'<span class="label">(.*?)</span><span class="value">(.*?)</span>', card)}
+        title = text(re.search(r"<h3>(.*?)</h3>", card).group(1))      # "2026 E-Z-GO EXPRESS 4"
+        badge = text(re.search(r'class="series-badge">(.*?)</span>', card).group(1))
+        price = re.search(r'class="unit-price">\s*\$?([\d,]+)', card)
+        img = jpeg_copy(re.search(r'<img src="([^"]+)"', card).group(1))
+        alt = text(re.search(r'<img [^>]*alt="([^"]*)"', card).group(1))  # "... in Flame Red"
+
+        stock = specs["Stock #"]
+        year = specs.get("Year") or title.split()[0]
+        model = re.sub(r"^\d{4}\s+E-Z-GO\s+", "", title, flags=re.I).title()
+        model = re.sub(r"\b(Rxv|Xtl|Xt|St)\b", lambda m: m.group(0).upper(), model)
+        color = specs.get("Color") or alt.rsplit(" in ", 1)[-1]
+
+        yield {
+            "id": stock,
+            "stockno": stock,
+            "vin": SERIALS.get(stock, ""),
+            "location": LOCATION,
+            "condition": "Pre-Owned" if "USED" in badge.upper() or "PRE-OWNED" in badge.upper() else "New",
+            "category": "Golf Cart",
+            "year": year,
+            "make": "E-Z-GO",
+            "model": model,
+            "modelCode": "",
+            "color": color,
+            "mileage": "",
+            "msrp": f"{price.group(1)}.00" if price else "",
+            "price": "",
+            "photos": BASE_URL + img,
+        }
+
+
+def main():
+    feed = list(units(PAGE.read_text()))
+    if not feed:
+        sys.exit("no unit cards found on ezgo-golf-carts.html - page layout changed?")
+    stocks = [u["stockno"] for u in feed]
+    if len(stocks) != len(set(stocks)):
+        sys.exit(f"duplicate stock numbers: {stocks}")
+    for u in feed:
+        missing = [k for k in ("year", "model", "color", "photos") if not u[k]]
+        if missing:
+            sys.exit(f"stock {u['stockno']}: missing {missing}")
+        if not (SITE / u["photos"][len(BASE_URL):]).exists():
+            sys.exit(f"stock {u['stockno']}: photo not found: {u['photos']}")
+
+    out = json.dumps(feed, indent=2, ensure_ascii=False) + "\n"
+    if "--check" in sys.argv:
+        print(out)
+    else:
+        OUT.parent.mkdir(exist_ok=True)
+        OUT.write_text(out)
+        print(f"wrote {OUT.relative_to(SITE)}: {len(feed)} units")
+
+
+if __name__ == "__main__":
+    main()
